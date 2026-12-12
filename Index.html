@@ -1,0 +1,2606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ms. Nhu's Classroom • English 2</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            buttercream: '#FFF7D6',
+            buttercreamLight: '#FFFDF2',
+            strawberry: '#FF8FB1',
+            strawberryDark: '#E6678E',
+            lavender: '#C8B6FF',
+            mint: '#A8E6CF',
+            peach: '#FFC49B',
+            cocoa: '#5A3E36',
+            cocoaLight: '#856258',
+          },
+          fontFamily: {
+            display: ['Fredoka', 'Nunito', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+          },
+          boxShadow: {
+            kawaii: '0 6px 0 rgba(90, 62, 54, 0.14), 0 12px 24px rgba(255, 143, 177, 0.18)',
+            'kawaii-sm': '0 4px 0 rgba(90, 62, 54, 0.12)',
+            'kawaii-pink': '0 5px 0 #D96B8D',
+            'kawaii-mint': '0 5px 0 #73C6A6',
+            'kawaii-lav': '0 5px 0 #9D86E8',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #FFF7D6;
+      background-image:
+        radial-gradient(#FFC49B 1.6px, transparent 1.6px),
+        radial-gradient(#FF8FB1 1.6px, #FFF7D6 1.6px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+      color: #5A3E36;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+    }
+    .btn-press {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+    .btn-press:active {
+      transform: translateY(3px);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+    @keyframes popBuild {
+      0% { transform: scale(0.75); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(255, 143, 177, 0.75); }
+      70% { box-shadow: 0 0 0 12px rgba(255, 143, 177, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 143, 177, 0); }
+    }
+    .animate-float { animation: floatSlow 3.4s ease-in-out infinite; }
+    .animate-build { animation: popBuild 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .hotspot-dot {
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .hotspot-dot:hover {
+      transform: translate(-50%, -50%) scale(1.22);
+      z-index: 25;
+    }
+    .hotspot-active {
+      animation: pulseRing 1.4s infinite;
+      background-color: #FF8FB1 !important;
+      color: #FFFFFF !important;
+      border-color: #FFFFFF !important;
+      transform: translate(-50%, -50%) scale(1.24);
+      z-index: 30;
+    }
+    .audio-speaking-btn {
+      background-color: #FF8FB1 !important;
+      color: #FFFFFF !important;
+      border-color: #FFFFFF !important;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FFFDF2; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: #FFC49B; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-strawberry selection:text-white">
+
+  <!-- ==================== 1. WELCOME SCREEN ==================== -->
+  <div id="welcome-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-buttercream/95 backdrop-blur-sm overflow-y-auto">
+    <div class="relative w-full max-w-lg bg-buttercreamLight border-4 border-strawberry rounded-[2.5rem] p-6 sm:p-10 shadow-kawaii text-center my-auto">
+      <!-- Floating Chibi Bunny & Carrot Stickers -->
+      <div class="hidden sm:block absolute -top-12 -left-10 w-28 h-28 animate-float pointer-events-none" id="welcome-sticker-left"></div>
+      <div class="hidden sm:block absolute -top-10 -right-8 w-24 h-24 animate-float pointer-events-none" style="animation-delay: 0.9s;" id="welcome-sticker-right"></div>
+
+      <!-- Kawaii Speech Bubble Badge -->
+      <div class="inline-flex items-center gap-2 bg-strawberry text-white px-5 py-1.5 rounded-full font-display font-bold text-sm sm:text-base shadow-kawaii-sm mb-3">
+        <span>🐰</span>
+        <span>H</span>
+        <span class="inline-block w-5 h-5 bg-white text-strawberry rounded-full text-xs leading-5 font-black">🐰</span>
+        <span>i</span>
+        <span>•</span>
+        <span>English Grade 2</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-bold text-cocoa tracking-tight leading-tight mb-2">
+        Welcome to <span class="text-strawberryDark">Ms. Nhu</span> Classroom
+      </h1>
+      <p class="text-cocoaLight font-bold text-sm sm:text-base mb-6">
+        Listen, Speak, Write & Build Your Dream Bunny Cottage! 🥕🏡
+      </p>
+
+      <!-- Center Bunny Mascot -->
+      <div class="mx-auto w-28 h-28 sm:w-32 sm:h-32 mb-6 bg-peach/45 rounded-full border-4 border-white shadow-kawaii-sm flex items-center justify-center" id="welcome-center-bunny"></div>
+
+      <form id="welcome-form" class="space-y-4">
+        <div class="text-left">
+          <label for="nickname-input" class="block font-display font-bold text-cocoa text-base sm:text-lg mb-1.5 pl-2">
+            What is your nickname? 🌸
+          </label>
+          <input
+            id="nickname-input"
+            type="text"
+            maxlength="18"
+            required
+            placeholder="e.g., Bunny, Minh, Anna..."
+            class="w-full px-5 py-3.5 text-lg sm:text-xl font-bold text-cocoa bg-white border-4 border-peach focus:border-strawberry rounded-3xl outline-none shadow-inner placeholder:text-cocoaLight/45"
+          />
+          <p id="nickname-error" class="hidden text-strawberryDark font-bold text-sm mt-1.5 pl-2">
+            Please type your nickname first so Ms. Nhu can say hello! 🐰
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-4 px-8 bg-strawberry hover:bg-strawberryDark text-white font-display font-bold text-xl sm:text-2xl rounded-3xl shadow-kawaii-pink btn-press flex items-center justify-center gap-3 cursor-pointer"
+        >
+          <span>Let's Start</span>
+          <span class="text-2xl">🚀🥕</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 2. MAIN CLASSROOM SHELL ==================== -->
+  <div id="classroom-app" class="hidden flex-1 flex flex-col max-w-7xl w-full mx-auto px-3 sm:px-6 py-3 sm:py-4 gap-4">
+
+    <!-- Top Personalized Header Bar -->
+    <header class="bg-buttercreamLight/95 border-4 border-peach rounded-[2rem] px-4 sm:px-6 py-3 shadow-kawaii flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Left: Greeting & Classroom Subtitle -->
+        <div class="flex items-center gap-3">
+          <div id="header-mascot-box" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-strawberry/20 border-2 border-strawberry flex items-center justify-center shrink-0"></div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xl sm:text-2xl font-display font-bold text-cocoa">
+                Hi, <span id="display-nickname" class="text-strawberryDark">Friend</span>! 🐰
+              </span>
+              <span id="architect-rank-badge" class="px-2.5 py-0.5 rounded-full bg-lavender/70 text-cocoa text-xs font-extrabold">
+                🌱 Junior Builder
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm font-extrabold text-cocoaLight tracking-wide">
+              ms.nhu's classroom • English 2
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Single-Channel UK Aoede Voice Controls + Carrots -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Locked Natural UK Female (Aoede) Pill -->
+          <div class="flex items-center bg-mint/75 border-2 border-cocoa/15 rounded-2xl px-3 py-1.5 gap-1.5" title="Locked to Natural British English Female Teacher Voice (Aoede)">
+            <span class="text-sm">🇬🇧</span>
+            <span class="font-display font-bold text-xs sm:text-sm text-cocoa">Natural UK Female (Aoede)</span>
+            <span id="audio-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          </div>
+
+          <!-- Speed Toggle -->
+          <button
+            id="speed-toggle-btn"
+            onclick="toggleVoiceSpeed()"
+            class="px-3 py-1.5 rounded-2xl bg-buttercream hover:bg-peach/50 border-2 border-peach text-xs font-extrabold text-cocoa flex items-center gap-1 btn-press cursor-pointer"
+          >
+            <span id="speed-label">Normal 1.0x</span>
+          </button>
+
+          <!-- Instant Stop Audio Button -->
+          <button
+            onclick="AudioManager.stopAll()"
+            title="Stop speaking immediately"
+            class="px-3 py-1.5 rounded-2xl bg-strawberry/25 hover:bg-strawberry hover:text-white border-2 border-strawberry text-xs font-extrabold text-cocoa flex items-center gap-1 btn-press cursor-pointer"
+          >
+            <span>⏹️</span>
+            <span>Stop Audio</span>
+          </button>
+
+          <!-- Carrot Points -->
+          <div class="px-3.5 py-1.5 rounded-2xl bg-peach/80 border-2 border-cocoa/15 flex items-center gap-1.5 font-display font-bold text-cocoa text-xs sm:text-sm">
+            <span>🥕</span>
+            <span id="carrot-count">25</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary 4-Section Navigation Tabs -->
+      <nav class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+        <button onclick="switchTab('listening')" id="tab-listening" class="nav-tab py-2.5 px-3 rounded-2xl font-display font-bold text-sm sm:text-lg flex items-center justify-center gap-2 transition cursor-pointer bg-strawberry text-white shadow-kawaii-pink">
+          <span>🎧</span><span>Listening (U1–8)</span>
+        </button>
+        <button onclick="switchTab('speaking')" id="tab-speaking" class="nav-tab py-2.5 px-3 rounded-2xl font-display font-bold text-sm sm:text-lg flex items-center justify-center gap-2 transition cursor-pointer bg-white text-cocoa border-2 border-peach hover:bg-peach/40">
+          <span>🎙️</span><span>Point & Speak</span>
+        </button>
+        <button onclick="switchTab('writing')" id="tab-writing" class="nav-tab py-2.5 px-3 rounded-2xl font-display font-bold text-sm sm:text-lg flex items-center justify-center gap-2 transition cursor-pointer bg-white text-cocoa border-2 border-peach hover:bg-peach/40">
+          <span>✏️</span><span>Writing (U1–8)</span>
+        </button>
+        <button onclick="switchTab('games')" id="tab-games" class="nav-tab py-2.5 px-3 rounded-2xl font-display font-bold text-sm sm:text-lg flex items-center justify-center gap-2 transition cursor-pointer bg-white text-cocoa border-2 border-peach hover:bg-peach/40">
+          <span>🏡</span><span>Bunny House Game</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ==================== CONTENT SECTIONS ==================== -->
+    <main class="flex-1">
+
+      <!-- ==================== TAB 1: LISTENING (ALL 8 UNITS FROM GS2-Lis Prac.docx) ==================== -->
+      <section id="section-listening" class="space-y-4">
+        <div class="bg-buttercreamLight border-4 border-mint rounded-3xl p-4 sm:p-5 shadow-kawaii space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold text-cocoa flex items-center gap-2">
+                <span>🎧 Global Success 2 • Listening Practice (Units 1–8)</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-cocoaLight font-bold">
+                Pick a unit below! Audio is pre-warmed in Natural UK Female (Aoede) so every button plays instantly without overlap.
+              </p>
+            </div>
+            <div id="prefetch-badge" class="px-3 py-1.5 rounded-2xl bg-mint/60 text-xs font-extrabold text-cocoa inline-flex items-center gap-1.5 self-start">
+              <span>⚡</span><span id="prefetch-text">Unit 1 Audio Ready!</span>
+            </div>
+          </div>
+
+          <!-- 8 Unit Selector Pills -->
+          <div id="listening-unit-bar" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2"></div>
+        </div>
+
+        <!-- Active Unit Tasks Container -->
+        <div id="listening-unit-workspace" class="space-y-5"></div>
+      </section>
+
+      <!-- ==================== TAB 2: POINT & SPEAK + NEGATIVE Q&A + ADJECTIVES ==================== -->
+      <section id="section-speaking" class="hidden space-y-5">
+        <!-- Mode Switcher Header -->
+        <div class="bg-buttercreamLight border-4 border-peach rounded-3xl p-4 sm:p-5 shadow-kawaii flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-cocoa">
+              🎙️ Point & Speak Studio • Village, Negative Q&A & Adjectives
+            </h2>
+            <p class="text-xs sm:text-sm text-cocoaLight font-bold">
+              Tap hotspots on the Village Panorama, practice <span class="text-strawberryDark">"No, there isn't. There is..."</span> corrections, or speak colourful adjective sentences!
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 w-full lg:w-auto">
+            <button onclick="setSpeakingMode('panorama')" id="sp-mode-panorama" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-2xl font-display font-bold text-xs sm:text-sm bg-strawberry text-white shadow-kawaii-pink cursor-pointer">
+              🏡 1. Village Panorama (16)
+            </button>
+            <button onclick="setSpeakingMode('negative')" id="sp-mode-negative" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-2xl font-display font-bold text-xs sm:text-sm bg-white text-cocoa border-2 border-peach cursor-pointer">
+              ❌ 2. Negative Q&A ("No, there isn't")
+            </button>
+            <button onclick="setSpeakingMode('adjectives')" id="sp-mode-adjectives" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-2xl font-display font-bold text-xs sm:text-sm bg-white text-cocoa border-2 border-peach cursor-pointer">
+              🎨 3. Colour & Size Sentences
+            </button>
+          </div>
+        </div>
+
+        <!-- Main 2-Column Speaking Stage -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Left 7 Columns: Interactive Visual Stage (Panorama OR Negative Q&A Cards OR Adjective Cards) -->
+          <div class="lg:col-span-7 space-y-4">
+
+            <!-- MODE 1: VILLAGE PANORAMA -->
+            <div id="sp-stage-panorama" class="bg-buttercreamLight border-4 border-peach rounded-[2rem] p-3 sm:p-4 shadow-kawaii">
+              <div class="flex items-center justify-between mb-2 px-1">
+                <span class="font-display font-bold text-cocoa text-base sm:text-lg">
+                  🏡 Tap any numbered pin on the Village & Farm!
+                </span>
+                <span id="scene-selected-tag" class="px-3 py-1 rounded-full bg-mint/80 text-xs font-extrabold text-cocoa">
+                  Selected: #1 Village
+                </span>
+              </div>
+
+              <div class="relative w-full rounded-2xl overflow-hidden border-4 border-white shadow-inner bg-buttercream select-none">
+                <img
+                  id="village-panorama-img"
+                  src="watermarked_img_3642494897875101503.png"
+                  alt="Village and Farm Panorama with children doing activities"
+                  class="w-full h-auto block object-cover"
+                  onerror="this.style.display='none'; document.getElementById('svg-panorama-fallback').classList.remove('hidden');"
+                />
+                <div id="svg-panorama-fallback" class="hidden w-full aspect-[16/9] bg-gradient-to-b from-sky-200 via-emerald-100 to-lime-200 flex items-center justify-center p-6 text-center">
+                  <p class="font-display font-bold text-lg text-cocoa">🏡 Village & Farm Panorama — Tap any numbered pin below!</p>
+                </div>
+                <div id="panorama-hotspots-layer" class="absolute inset-0"></div>
+              </div>
+
+              <!-- Quick Item Chips -->
+              <div id="panorama-quick-chips" class="flex flex-wrap gap-1.5 mt-3"></div>
+            </div>
+
+            <!-- MODE 2: NEGATIVE Q&A ("Is there a fox? No, there isn't. There is an ox.") -->
+            <div id="sp-stage-negative" class="hidden bg-buttercreamLight border-4 border-strawberry rounded-[2rem] p-4 sm:p-5 shadow-kawaii space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg sm:text-xl text-cocoa">
+                  ❌ Look Closely & Correct Ms. Nhu! ("No, there isn't...")
+                </h3>
+                <span class="px-3 py-1 rounded-full bg-strawberry/20 text-strawberryDark text-xs font-extrabold">Tap any card to practice</span>
+              </div>
+              <div id="negative-qa-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+
+            <!-- MODE 3: COLOUR & SIZE ADJECTIVE SENTENCES -->
+            <div id="sp-stage-adjectives" class="hidden bg-buttercreamLight border-4 border-lavender rounded-[2rem] p-4 sm:p-5 shadow-kawaii-lav space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg sm:text-xl text-cocoa">
+                  🎨 Colour & Size Descriptions ("big brown ox", "red square", "sky blue")
+                </h3>
+                <span class="px-3 py-1 rounded-full bg-lavender/40 text-cocoa text-xs font-extrabold">Tap any card to speak</span>
+              </div>
+              <div id="adjective-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+          </div>
+
+          <!-- Right 5 Columns: Ms. Nhu's Pronunciation Coach & Mic Scorer -->
+          <div class="lg:col-span-5 bg-buttercreamLight border-4 border-strawberry rounded-[2rem] p-5 shadow-kawaii space-y-4 lg:sticky lg:top-4">
+            <div class="flex items-center justify-between gap-2">
+              <span id="speaking-pattern-badge" class="px-3 py-1 rounded-full bg-lavender/70 text-cocoa font-display font-bold text-xs">
+                What can you see?
+              </span>
+              <div class="flex gap-1.5">
+                <button onclick="AudioManager.play(currentSpeakingCoach.q, this)" class="px-3 py-1.5 rounded-xl bg-peach/80 hover:bg-peach font-display font-bold text-xs text-cocoa btn-press cursor-pointer">
+                  ❓ Hear Q
+                </button>
+                <button onclick="AudioManager.play(currentSpeakingCoach.a, this)" class="px-3 py-1.5 rounded-xl bg-mint hover:bg-mint/80 font-display font-bold text-xs text-cocoa btn-press cursor-pointer">
+                  🔊 Hear A
+                </button>
+              </div>
+            </div>
+
+            <!-- Question & Target Answer Card -->
+            <div class="bg-white rounded-2xl p-4 border-2 border-peach space-y-2.5">
+              <div class="flex items-center gap-2">
+                <span id="speaking-emoji" class="text-3xl">🏡</span>
+                <div>
+                  <div class="text-[11px] font-extrabold uppercase tracking-wider text-cocoaLight">Ms. Nhu asks:</div>
+                  <p id="speaking-question" class="text-base sm:text-lg font-display font-bold text-cocoa">
+                    What can you see?
+                  </p>
+                </div>
+              </div>
+              <div class="border-t-2 border-dashed border-peach pt-2">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-strawberryDark">Your Target Sentence:</div>
+                <p id="speaking-answer" class="text-lg sm:text-xl font-display font-bold text-strawberryDark leading-snug">
+                  I can see the village.
+                </p>
+              </div>
+            </div>
+
+            <!-- Pronunciation Tip -->
+            <div id="speaking-phonetic-tip" class="bg-mint/35 border-2 border-mint rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm font-bold text-cocoa">
+              💡 Tip: Vibrate your lower lip gently on "v" in <strong>village</strong>!
+            </div>
+
+            <!-- Microphone Button -->
+            <div class="flex flex-col items-center gap-2 pt-1">
+              <button
+                id="mic-record-btn"
+                onclick="toggleSpeechRecognition()"
+                class="w-full py-4 px-5 rounded-3xl bg-strawberry hover:bg-strawberryDark text-white font-display font-bold text-lg shadow-kawaii-pink btn-press flex items-center justify-center gap-3 cursor-pointer"
+              >
+                <span id="mic-icon" class="text-2xl">🎙️</span>
+                <span id="mic-btn-label">Tap to Speak & Check Score</span>
+              </button>
+              <p id="mic-status" class="text-xs font-bold text-cocoaLight text-center">
+                Tap the mic and read the target sentence aloud!
+              </p>
+            </div>
+
+            <!-- Word-by-Word Pronunciation Scorecard -->
+            <div id="pronunciation-result" class="hidden bg-white border-3 border-lavender rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-display font-bold text-sm text-cocoa">Pronunciation Score:</span>
+                <span id="pronunciation-score-badge" class="px-3 py-1 rounded-full font-display font-bold text-sm bg-mint text-cocoa">
+                  100% 🌟
+                </span>
+              </div>
+              <div id="word-feedback-chips" class="flex flex-wrap gap-1.5"></div>
+              <p id="coach-feedback-box" class="text-xs font-bold text-cocoa bg-buttercream p-2.5 rounded-xl"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: WRITING (UNITS 1–8 SPELLING & STORY STUDIO) ==================== -->
+      <section id="section-writing" class="hidden space-y-5">
+        <div class="bg-buttercreamLight border-4 border-lavender rounded-3xl p-4 sm:p-5 shadow-kawaii-lav flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-cocoa">
+              ✏️ Units 1–8 Spelling & Story Paragraph Studio
+            </h2>
+            <p class="text-xs sm:text-sm text-cocoaLight font-bold">
+              Master spelling across all 8 units, then write your own cute English 2 story!
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="switchWritingMode('spelling')" id="btn-write-spelling" class="px-4 py-2.5 rounded-2xl font-display font-bold text-sm bg-strawberry text-white shadow-kawaii-pink cursor-pointer">
+              🔤 Spelling Builder
+            </button>
+            <button onclick="switchWritingMode('story')" id="btn-write-story" class="px-4 py-2.5 rounded-2xl font-display font-bold text-sm bg-white text-cocoa border-2 border-peach cursor-pointer">
+              📖 Story Writer
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode A: Spelling Builder -->
+        <div id="writing-spelling-panel" class="bg-buttercreamLight border-4 border-peach rounded-[2rem] p-5 sm:p-7 shadow-kawaii max-w-4xl mx-auto space-y-4">
+          <div id="spelling-unit-pills" class="flex flex-wrap gap-1.5 justify-center"></div>
+
+          <div class="flex items-center justify-between">
+            <span id="spell-counter" class="px-3 py-1 rounded-full bg-peach/60 font-display font-bold text-xs text-cocoa">Word 1 / 6</span>
+            <button onclick="speakCurrentSpellWord(this)" class="px-4 py-2 rounded-2xl bg-mint hover:bg-mint/80 font-display font-bold text-xs sm:text-sm text-cocoa flex items-center gap-1.5 btn-press cursor-pointer">
+              <span>🔊</span><span>Hear Word (Aoede UK)</span>
+            </button>
+          </div>
+
+          <div class="text-center space-y-2">
+            <div id="spell-emoji" class="text-6xl">🏡</div>
+            <p id="spell-clue" class="text-base sm:text-lg font-display font-bold text-cocoa">A small town in the countryside</p>
+            <p id="spell-hint-box" class="hidden text-sm font-extrabold text-strawberryDark bg-strawberry/15 inline-block px-4 py-1.5 rounded-2xl"></p>
+          </div>
+
+          <div id="spell-letter-slots" class="flex flex-wrap justify-center gap-2 py-1"></div>
+          <div id="spell-letter-pool" class="flex flex-wrap justify-center gap-2 pt-1"></div>
+
+          <div class="flex flex-wrap justify-center gap-2.5 pt-2">
+            <button onclick="clearSpellAttempt()" class="px-4 py-2.5 rounded-2xl bg-white border-2 border-peach font-display font-bold text-sm text-cocoa btn-press cursor-pointer">🔄 Clear</button>
+            <button onclick="showSpellHint()" class="px-4 py-2.5 rounded-2xl bg-lavender/70 font-display font-bold text-sm text-cocoa btn-press cursor-pointer">💡 Hint</button>
+            <button onclick="checkSpellingAnswer()" class="px-6 py-2.5 rounded-2xl bg-strawberry text-white font-display font-bold text-sm shadow-kawaii-pink btn-press cursor-pointer">Check ✅</button>
+            <button onclick="nextSpellingWord()" class="px-4 py-2.5 rounded-2xl bg-mint font-display font-bold text-sm text-cocoa btn-press cursor-pointer">Next ➡️</button>
+          </div>
+          <div id="spell-feedback" class="hidden text-center p-3 rounded-2xl font-bold text-sm"></div>
+        </div>
+
+        <!-- Mode B: Story Paragraph Writer -->
+        <div id="writing-story-panel" class="hidden bg-buttercreamLight border-4 border-peach rounded-[2rem] p-5 sm:p-7 shadow-kawaii max-w-4xl mx-auto space-y-4">
+          <div id="story-topic-pills" class="flex flex-wrap gap-2"></div>
+
+          <div class="bg-white rounded-2xl p-4 border-2 border-peach space-y-2">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 id="story-prompt-title" class="font-display font-bold text-lg text-cocoa">🏡 My Sunny Village</h3>
+              <button onclick="speakSampleStory(this)" class="px-3.5 py-1.5 rounded-xl bg-mint font-display font-bold text-xs text-cocoa cursor-pointer">🔊 Hear Example Story</button>
+            </div>
+            <p id="story-sample-text" class="text-xs sm:text-sm font-bold text-cocoaLight italic">
+              "I am in the village. I can see a rainbow and a river. There is a big brown ox under the tree."
+            </p>
+          </div>
+
+          <div>
+            <div class="text-xs font-extrabold text-cocoaLight mb-1.5">Tap words to insert into your story:</div>
+            <div id="story-word-bank" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <textarea
+            id="story-textarea"
+            rows="4"
+            placeholder="Write 2–4 sentences here..."
+            class="w-full p-4 rounded-2xl bg-white border-3 border-peach focus:border-strawberry outline-none font-bold text-base text-cocoa"
+          ></textarea>
+
+          <div class="flex flex-wrap justify-between items-center gap-3">
+            <button onclick="document.getElementById('story-textarea').value=''; document.getElementById('story-feedback').classList.add('hidden');" class="px-4 py-2.5 rounded-2xl bg-white border-2 border-peach font-display font-bold text-sm text-cocoa cursor-pointer">🗑️ Clear</button>
+            <button onclick="evaluateAndReadStory(this)" class="px-6 py-3 rounded-2xl bg-strawberry hover:bg-strawberryDark text-white font-display font-bold text-base shadow-kawaii-pink btn-press cursor-pointer">
+              🌟 Check & Read My Story Aloud!
+            </button>
+          </div>
+          <div id="story-feedback" class="hidden p-4 rounded-2xl bg-mint/40 border-2 border-mint space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: DREAM BUNNY HOUSE BUILDER GAME ==================== -->
+      <section id="section-games" class="hidden space-y-5">
+        <!-- Top Game Header & Progress Bar -->
+        <div class="bg-buttercreamLight border-4 border-strawberry rounded-3xl p-4 sm:p-5 shadow-kawaii flex flex-col lg:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div id="builder-mascot-avatar" class="w-16 h-16 rounded-2xl bg-peach/50 border-2 border-strawberry flex items-center justify-center shrink-0"></div>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold text-cocoa">
+                🏡 Dream Bunny House Builder • Xây Nhà & Thiết Kế Nội Thất
+              </h2>
+              <p class="text-xs sm:text-sm text-cocoaLight font-bold">
+                Solve quick English 2 challenges to unlock bricks, roofs, windows, and kawaii furniture for your 2-story Bunny Cottage!
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto justify-between lg:justify-end">
+            <div class="px-4 py-2 rounded-2xl bg-buttercream border-2 border-peach font-display font-bold text-sm text-cocoa">
+              Unlocked: <span id="house-progress-text" class="text-strawberryDark">0 / 12</span> 🏠
+            </div>
+            <button onclick="tourMyDreamHouse(this)" class="px-4 py-2.5 rounded-2xl bg-mint hover:bg-mint/80 font-display font-bold text-sm text-cocoa shadow-kawaii-mint btn-press flex items-center gap-1.5 cursor-pointer">
+              <span>🔊</span><span>House Tour</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2-Column Interactive House Canvas + Material/Furniture Blueprint Shop -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Left 7 Columns: Live 2-Story Illustrated Bunny Cottage Canvas -->
+          <div class="lg:col-span-7 bg-buttercreamLight border-4 border-peach rounded-[2rem] p-4 shadow-kawaii space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2 px-1">
+              <span class="font-display font-bold text-base sm:text-lg text-cocoa">
+                ✨ Your 2-Story Bunny Cottage & Garden
+              </span>
+              <span id="house-status-banner" class="px-3 py-1 rounded-full bg-peach/60 text-xs font-extrabold text-cocoa">
+                Tap any locked material on the right to start building!
+              </span>
+            </div>
+
+            <!-- Interactive SVG 2-Story House & Cozy Room Cutaway -->
+            <div id="dream-house-canvas" class="w-full rounded-2xl overflow-hidden border-4 border-white shadow-inner bg-gradient-to-b from-sky-200 via-sky-100 to-emerald-100"></div>
+
+            <!-- Progress Bar -->
+            <div class="bg-white rounded-2xl p-3 border-2 border-peach space-y-1.5">
+              <div class="flex justify-between text-xs font-extrabold text-cocoa">
+                <span>Construction Progress</span>
+                <span id="house-percent-label">0%</span>
+              </div>
+              <div class="w-full h-3.5 bg-buttercream rounded-full overflow-hidden border border-peach">
+                <div id="house-progress-bar" class="h-full bg-gradient-to-r from-strawberry to-peach transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 5 Columns: Material & Furniture Blueprint Catalog -->
+          <div class="lg:col-span-5 bg-buttercreamLight border-4 border-lavender rounded-[2rem] p-4 sm:p-5 shadow-kawaii-lav space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-display font-bold text-lg text-cocoa">🧰 Materials & Furniture</h3>
+              <div class="flex gap-1.5">
+                <button onclick="filterHouseCatalog('all')" id="hcat-all" class="px-2.5 py-1 rounded-xl bg-strawberry text-white font-display font-bold text-xs cursor-pointer">All (12)</button>
+                <button onclick="filterHouseCatalog('exterior')" id="hcat-exterior" class="px-2.5 py-1 rounded-xl bg-white border border-peach font-display font-bold text-xs text-cocoa cursor-pointer">Exterior</button>
+                <button onclick="filterHouseCatalog('interior')" id="hcat-interior" class="px-2.5 py-1 rounded-xl bg-white border border-peach font-display font-bold text-xs text-cocoa cursor-pointer">Interior</button>
+              </div>
+            </div>
+
+            <div id="house-catalog-list" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== BUILDER UNLOCK CHALLENGE MODAL ==================== -->
+  <div id="builder-modal" class="hidden fixed inset-0 z-50 bg-cocoa/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-buttercreamLight border-4 border-strawberry rounded-[2.25rem] max-w-xl w-full p-5 sm:p-7 shadow-kawaii space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span id="bm-item-emoji" class="text-3xl">🧱</span>
+          <div>
+            <div class="text-[11px] font-extrabold uppercase text-strawberryDark">Unlock Material / Furniture</div>
+            <h3 id="bm-item-title" class="font-display font-bold text-lg sm:text-xl text-cocoa">Strawberry Pink Brick Walls</h3>
+          </div>
+        </div>
+        <button onclick="closeBuilderModal()" class="w-9 h-9 rounded-full bg-peach font-bold text-cocoa cursor-pointer">✕</button>
+      </div>
+
+      <!-- Step Indicator (Question 1 of 2 / 2 of 2) -->
+      <div class="flex items-center justify-between bg-white px-4 py-2 rounded-2xl border-2 border-peach">
+        <span id="bm-step-label" class="font-display font-bold text-xs sm:text-sm text-cocoa">Challenge 1 of 2</span>
+        <div class="flex gap-1.5" id="bm-step-dots">
+          <span class="w-3 h-3 rounded-full bg-strawberry"></span>
+          <span class="w-3 h-3 rounded-full bg-peach"></span>
+        </div>
+      </div>
+
+      <!-- Question Body -->
+      <div id="bm-question-card" class="bg-white rounded-3xl p-5 border-2 border-peach space-y-3 text-center"></div>
+
+      <div id="bm-feedback" class="hidden p-3.5 rounded-2xl text-center font-display font-bold text-sm"></div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    // ==========================================
+    // 1. ZERO-LAG SINGLE-CHANNEL AUDIO MANAGER
+    //    Locked to Natural UK Female (Aoede) + In-Memory Cache + Prefetch + AbortController
+    // ==========================================
+    const AudioManager = {
+      playbackId: 0,
+      currentAudio: null,
+      currentAbort: null,
+      activeButton: null,
+      cache: new Map(), // key: `${rate}|${text}` -> ObjectURL
+      inFlight: new Map(), // key -> Promise<string|null>
+      rate: 1.0,
+      isSlow: false,
+
+      stopAll() {
+        this.playbackId++;
+        if (this.currentAbort) {
+          try { this.currentAbort.abort(); } catch (e) {}
+          this.currentAbort = null;
+        }
+        if (this.currentAudio) {
+          try {
+            this.currentAudio.pause();
+            this.currentAudio.currentTime = 0;
+            this.currentAudio.onended = null;
+            this.currentAudio.onerror = null;
+          } catch (e) {}
+          this.currentAudio = null;
+        }
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        if (this.activeButton) {
+          this.activeButton.classList.remove('audio-speaking-btn');
+          if (this.activeButton.dataset.origHtml) {
+            this.activeButton.innerHTML = this.activeButton.dataset.origHtml;
+          }
+          this.activeButton = null;
+        }
+        const dot = document.getElementById('audio-status-dot');
+        if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
+      },
+
+      base64ToArrayBuffer(base64) {
+        const binaryString = atob(base64);
+        const len = binaryString.length;
+        const bytes = new Uint8Array(len);
+        for (let i = 0; i < len; i++) {
+          bytes[i] = binaryString.charCodeAt(i);
+        }
+        return bytes.buffer;
+      },
+
+      pcmToWav(pcm16, sampleRate = 24000) {
+        const numChannels = 1;
+        const byteRate = sampleRate * numChannels * 2;
+        const blockAlign = numChannels * 2;
+        const dataSize = pcm16.length * 2;
+        const buffer = new ArrayBuffer(44 + dataSize);
+        const view = new DataView(buffer);
+
+        const writeStr = (offset, str) => {
+          for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+        };
+
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + dataSize, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, numChannels, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, byteRate, true);
+        view.setUint16(32, blockAlign, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, 'data');
+        view.setUint32(40, dataSize, true);
+
+        let offset = 44;
+        for (let i = 0; i < pcm16.length; i++, offset += 2) {
+          view.setInt16(offset, pcm16[i], true);
+        }
+        return new Blob([buffer], { type: 'audio/wav' });
+      },
+
+      async fetchAoedeUrl(text, signal = null) {
+        const cleanText = text.trim();
+        if (!cleanText) return null;
+        if (this.cache.has(cleanText)) {
+          return this.cache.get(cleanText);
+        }
+        if (this.inFlight.has(cleanText)) {
+          return this.inFlight.get(cleanText);
+        }
+
+        const promise = (async () => {
+          const apiKey = "";
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+          const promptText = `Speak in a gentle, warm, clear British English (UK) female primary school teacher accent for Grade 2 children: ${cleanText}`;
+
+          const payload = {
+            contents: [{ parts: [{ text: promptText }] }],
+            generationConfig: {
+              responseModalities: ["AUDIO"],
+              speechConfig: {
+                voiceConfig: {
+                  prebuiltVoiceConfig: { voiceName: "Aoede" }
+                }
+              }
+            },
+            model: "gemini-2.5-flash-preview-tts"
+          };
+
+          const delays = [500, 1200];
+          for (let attempt = 0; attempt <= delays.length; attempt++) {
+            try {
+              const res = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+                signal
+              });
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              const data = await res.json();
+              const part = data?.candidates?.[0]?.content?.parts?.[0];
+              const inlineData = part?.inlineData;
+              if (inlineData?.data) {
+                const rateMatch = (inlineData.mimeType || '').match(/rate=(\d+)/);
+                const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+                const pcmBuf = this.base64ToArrayBuffer(inlineData.data);
+                const wavBlob = this.pcmToWav(new Int16Array(pcmBuf), sampleRate);
+                const objUrl = URL.createObjectURL(wavBlob);
+                this.cache.set(cleanText, objUrl);
+                return objUrl;
+              }
+              return null;
+            } catch (err) {
+              if (err.name === 'AbortError') return null;
+              if (attempt < delays.length) {
+                await new Promise(r => setTimeout(r, delays[attempt]));
+              }
+            }
+          }
+          return null;
+        })();
+
+        this.inFlight.set(cleanText, promise);
+        try {
+          return await promise;
+        } finally {
+          this.inFlight.delete(cleanText);
+        }
+      },
+
+      // Pre-warm audio in background so clicks play with 0ms latency
+      async prefetchList(sentences, onDone = null) {
+        const unique = [...new Set(sentences.map(s => s.trim()).filter(Boolean))];
+        for (const s of unique) {
+          if (!this.cache.has(s)) {
+            await this.fetchAoedeUrl(s, null);
+          }
+        }
+        if (onDone) onDone();
+      },
+
+      playBrowserFallback(text, rate, myId, onEnded) {
+        if (myId !== this.playbackId) return;
+        if (!('speechSynthesis' in window)) {
+          if (onEnded) onEnded();
+          return;
+        }
+        const utt = new SpeechSynthesisUtterance(text);
+        const voices = window.speechSynthesis.getVoices();
+        const ukFemale = voices.find(v => (v.lang === 'en-GB' || v.lang === 'en_GB') && /female|sonia|libby|hazel|serena|kate|amy|emma|google uk english female/i.test(v.name))
+          || voices.find(v => v.lang === 'en-GB' || v.lang === 'en_GB')
+          || voices.find(v => v.lang.startsWith('en'));
+        if (ukFemale) utt.voice = ukFemale;
+        utt.lang = 'en-GB';
+        utt.rate = rate * 0.94;
+        utt.pitch = 1.06;
+        utt.onend = () => { if (myId === this.playbackId && onEnded) onEnded(); };
+        utt.onerror = () => { if (myId === this.playbackId && onEnded) onEnded(); };
+        window.speechSynthesis.speak(utt);
+      },
+
+      async play(text, btnEl = null, customRate = null) {
+        const clean = (text || '').trim();
+        if (!clean) return;
+
+        // Immediately cancel any previous audio or pending fetch!
+        this.stopAll();
+        const myId = this.playbackId;
+        const effectiveRate = customRate !== null ? customRate : this.rate;
+
+        if (btnEl) {
+          if (!btnEl.dataset.origHtml) btnEl.dataset.origHtml = btnEl.innerHTML;
+          this.activeButton = btnEl;
+          btnEl.classList.add('audio-speaking-btn');
+          btnEl.innerHTML = `<span>🔊</span><span>Speaking...</span>`;
+        }
+        const dot = document.getElementById('audio-status-dot');
+        if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-strawberry animate-ping';
+
+        const cleanup = () => {
+          if (myId !== this.playbackId) return;
+          if (btnEl) {
+            btnEl.classList.remove('audio-speaking-btn');
+            if (btnEl.dataset.origHtml) btnEl.innerHTML = btnEl.dataset.origHtml;
+          }
+          if (this.activeButton === btnEl) this.activeButton = null;
+          this.currentAudio = null;
+          if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
+        };
+
+        // Fast path: already in cache -> 0ms instant playback!
+        if (this.cache.has(clean)) {
+          const audio = new Audio(this.cache.get(clean));
+          audio.playbackRate = effectiveRate;
+          this.currentAudio = audio;
+          audio.onended = cleanup;
+          audio.onerror = () => this.playBrowserFallback(clean, effectiveRate, myId, cleanup);
+          audio.play().catch(() => this.playBrowserFallback(clean, effectiveRate, myId, cleanup));
+          return;
+        }
+
+        // Fetch from Gemini Aoede TTS with AbortController
+        const abortCtrl = new AbortController();
+        this.currentAbort = abortCtrl;
+        const url = await this.fetchAoedeUrl(clean, abortCtrl.signal);
+
+        // Critical guard: if user clicked another button while fetching, abort!
+        if (myId !== this.playbackId) return;
+
+        if (url) {
+          const audio = new Audio(url);
+          audio.playbackRate = effectiveRate;
+          this.currentAudio = audio;
+          audio.onended = cleanup;
+          audio.onerror = () => this.playBrowserFallback(clean, effectiveRate, myId, cleanup);
+          audio.play().catch(() => this.playBrowserFallback(clean, effectiveRate, myId, cleanup));
+        } else {
+          this.playBrowserFallback(clean, effectiveRate, myId, cleanup);
+        }
+      },
+
+      async playSequence(lines, btnEl = null) {
+        if (!lines || lines.length === 0) return;
+        this.stopAll();
+        const myId = this.playbackId;
+
+        if (btnEl) {
+          if (!btnEl.dataset.origHtml) btnEl.dataset.origHtml = btnEl.innerHTML;
+          this.activeButton = btnEl;
+          btnEl.classList.add('audio-speaking-btn');
+          btnEl.innerHTML = `<span>🔊</span><span>Playing All...</span>`;
+        }
+
+        for (let i = 0; i < lines.length; i++) {
+          if (myId !== this.playbackId) return;
+          const line = lines[i].trim();
+          if (!line) continue;
+
+          const abortCtrl = new AbortController();
+          this.currentAbort = abortCtrl;
+          const url = await this.fetchAoedeUrl(line, abortCtrl.signal);
+          if (myId !== this.playbackId) return;
+
+          await new Promise(resolve => {
+            if (myId !== this.playbackId) return resolve();
+            if (url) {
+              const audio = new Audio(url);
+              audio.playbackRate = this.rate;
+              this.currentAudio = audio;
+              audio.onended = () => setTimeout(resolve, 350);
+              audio.onerror = () => this.playBrowserFallback(line, this.rate, myId, () => setTimeout(resolve, 350));
+              audio.play().catch(() => this.playBrowserFallback(line, this.rate, myId, () => setTimeout(resolve, 350)));
+            } else {
+              this.playBrowserFallback(line, this.rate, myId, () => setTimeout(resolve, 350));
+            }
+          });
+        }
+
+        if (myId === this.playbackId) {
+          if (btnEl) {
+            btnEl.classList.remove('audio-speaking-btn');
+            if (btnEl.dataset.origHtml) btnEl.innerHTML = btnEl.dataset.origHtml;
+          }
+          this.activeButton = null;
+          this.currentAudio = null;
+        }
+      }
+    };
+
+    function toggleVoiceSpeed() {
+      AudioManager.isSlow = !AudioManager.isSlow;
+      AudioManager.rate = AudioManager.isSlow ? 0.75 : 1.0;
+      document.getElementById('speed-label').textContent = AudioManager.isSlow ? 'Slow 0.75x 🐢' : 'Normal 1.0x';
+      playSfx('pop');
+    }
+
+    // Gentle UI Sound Effects via Web Audio API
+    let sfxCtx = null;
+    function playSfx(type = 'pop') {
+      try {
+        if (!sfxCtx) sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = sfxCtx.currentTime;
+        const osc = sfxCtx.createOscillator();
+        const gain = sfxCtx.createGain();
+        osc.connect(gain);
+        gain.connect(sfxCtx.destination);
+        if (type === 'success') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          osc.frequency.setValueAtTime(1046.5, now + 0.24);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.start(now); osc.stop(now + 0.44);
+        } else if (type === 'pop') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(580, now);
+          osc.frequency.exponentialRampToValueAtTime(840, now + 0.07);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now); osc.stop(now + 0.09);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(320, now);
+          osc.frequency.linearRampToValueAtTime(250, now + 0.16);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now); osc.stop(now + 0.2);
+        }
+      } catch (e) {}
+    }
+
+    // ==========================================
+    // 2. CUTE CHIBI BUNNY SVG ART
+    // ==========================================
+    function getChibiSVG(variant = 'pink', sizeClass = 'w-12 h-12') {
+      if (variant === 'carrot') {
+        return `<svg viewBox="0 0 100 100" class="${sizeClass}">
+          <path d="M50 28 C44 10, 32 12, 38 28 C30 16, 20 22, 34 32" fill="#52B788" stroke="#5A3E36" stroke-width="3" stroke-linecap="round"/>
+          <path d="M50 28 C56 10, 68 12, 62 28 C70 16, 80 22, 66 32" fill="#74C69D" stroke="#5A3E36" stroke-width="3" stroke-linecap="round"/>
+          <path d="M33 34 Q50 26 67 34 L54 84 Q50 92 46 84 Z" fill="#FF9E5E" stroke="#5A3E36" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="50" cy="54" r="10" fill="#FFFDF2"/>
+          <ellipse cx="47" cy="43" rx="2.3" ry="5" fill="#FFFDF2" stroke="#5A3E36" stroke-width="1.8"/>
+          <ellipse cx="53" cy="43" rx="2.3" ry="5" fill="#FFFDF2" stroke="#5A3E36" stroke-width="1.8"/>
+          <circle cx="46.5" cy="54" r="1.6" fill="#5A3E36"/><circle cx="53.5" cy="54" r="1.6" fill="#5A3E36"/>
+        </svg>`;
+      }
+      const earFill = variant === 'white_lop' ? '#FFFFFF' : '#FF8FB1';
+      const hoodFill = variant === 'white_lop' ? '#FFFDF2' : '#FFB5C8';
+      return `<svg viewBox="0 0 100 100" class="${sizeClass}">
+        <ellipse cx="38" cy="20" rx="8" ry="18" fill="${earFill}" stroke="#5A3E36" stroke-width="3.2"/>
+        <ellipse cx="62" cy="20" rx="8" ry="18" fill="${earFill}" stroke="#5A3E36" stroke-width="3.2"/>
+        <rect x="33" y="66" width="34" height="24" rx="14" fill="${hoodFill}" stroke="#5A3E36" stroke-width="3.2"/>
+        <circle cx="50" cy="48" r="24" fill="#FFE8DC" stroke="#5A3E36" stroke-width="3.2"/>
+        <path d="M27 44 Q33 24 50 25 Q67 24 73 44 Q64 35 50 38 Q38 34 27 44 Z" fill="#5A3E36"/>
+        <path d="M37 49 Q41 45 45 49" fill="none" stroke="#5A3E36" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M55 49 Q59 45 63 49" fill="none" stroke="#5A3E36" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="35" cy="55" rx="4.5" ry="2.6" fill="#FF8FB1" opacity="0.75"/>
+        <ellipse cx="65" cy="55" rx="4.5" ry="2.6" fill="#FF8FB1" opacity="0.75"/>
+        <path d="M47 56 Q50 60 53 56" fill="none" stroke="#5A3E36" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    // ==========================================
+    // 3. GLOBAL STATE & PERSISTENCE
+    // ==========================================
+    const appState = {
+      nickname: '',
+      carrots: 25,
+      activeListeningUnit: 1,
+      speakingMode: 'panorama',
+      currentSpeakingKey: 'village',
+      writingMode: 'spelling',
+      spellUnit: 1,
+      spellIdx: 0,
+      spellSlots: [],
+      spellPool: [],
+      storyTopicIdx: 0,
+      houseFilter: 'all',
+      unlockedHouseItems: [] // Array of unlocked blueprint IDs
+    };
+
+    function saveState() {
+      try {
+        localStorage.setItem('msNhuClassroom2_v3', JSON.stringify({
+          nickname: appState.nickname,
+          carrots: appState.carrots,
+          unlockedHouseItems: appState.unlockedHouseItems
+        }));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('msNhuClassroom2_v3');
+        if (raw) Object.assign(appState, JSON.parse(raw));
+      } catch (e) {}
+    }
+
+    function addCarrots(n) {
+      appState.carrots += n;
+      document.getElementById('carrot-count').textContent = appState.carrots;
+      saveState();
+    }
+
+    // ==========================================
+    // 4. WELCOME SCREEN & TAB NAVIGATION
+    // ==========================================
+    document.getElementById('welcome-sticker-left').innerHTML = getChibiSVG('pink', 'w-28 h-28');
+    document.getElementById('welcome-sticker-right').innerHTML = getChibiSVG('carrot', 'w-24 h-24');
+    document.getElementById('welcome-center-bunny').innerHTML = getChibiSVG('white_lop', 'w-24 h-24');
+
+    loadState();
+    if (appState.nickname) {
+      document.getElementById('nickname-input').value = appState.nickname;
+    }
+
+    document.getElementById('welcome-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const nick = document.getElementById('nickname-input').value.trim();
+      if (!nick) {
+        document.getElementById('nickname-error').classList.remove('hidden');
+        playSfx('gentle');
+        return;
+      }
+      document.getElementById('nickname-error').classList.add('hidden');
+      appState.nickname = nick;
+      saveState();
+
+      document.getElementById('display-nickname').textContent = nick;
+      document.getElementById('carrot-count').textContent = appState.carrots;
+      document.getElementById('header-mascot-box').innerHTML = getChibiSVG('pink', 'w-11 h-11');
+      document.getElementById('builder-mascot-avatar').innerHTML = getChibiSVG('white_lop', 'w-14 h-14');
+
+      document.getElementById('welcome-screen').classList.add('hidden');
+      document.getElementById('classroom-app').classList.remove('hidden');
+
+      playSfx('success');
+      initAllModules();
+      AudioManager.play(`Hi ${nick}! Welcome to Ms. Nhu's classroom!`);
+    });
+
+    function switchTab(tab) {
+      AudioManager.stopAll();
+      playSfx('pop');
+      ['listening', 'speaking', 'writing', 'games'].forEach(t => {
+        document.getElementById(`section-${t}`).classList.add('hidden');
+        document.getElementById(`tab-${t}`).className =
+          'nav-tab py-2.5 px-3 rounded-2xl font-display font-bold text-sm sm:text-lg flex items-center justify-center gap-2 transition cursor-pointer bg-white text-cocoa border-2 border-peach hover:bg-peach/40';
+      });
+      document.getElementById(`section-${tab}`).classList.remove('hidden');
+      document.getElementById(`tab-${tab}`).className =
+        'nav-tab py-2.5 px-3 rounded-2xl font-display font-bold text-sm sm:text-lg flex items-center justify-center gap-2 transition cursor-pointer bg-strawberry text-white shadow-kawaii-pink';
+
+      if (tab === 'listening') prefetchActiveUnitAudio();
+      if (tab === 'games') renderDreamHouseGame();
+    }
+
+    // ==========================================
+    // 5. ALL 8 LISTENING UNITS (FROM GS2-Lis Prac.docx)
+    // ==========================================
+    const LISTENING_UNITS = [
+      {
+        unit: 1,
+        title: 'Unit 1: At My Birthday Party',
+        tasks: [
+          {
+            type: 'number',
+            title: 'Task 1. Listen and number (1–4).',
+            audios: [
+              { num: 1, text: 'Number 1. I like popcorn.' },
+              { num: 2, text: 'Number 2. We are at the birthday party.' },
+              { num: 3, text: 'Number 3. I like pizza.' },
+              { num: 4, text: 'Number 4. The pasta is yummy.' }
+            ],
+            cards: [
+              { label: 'a', pic: '🍕', caption: 'pizza', ans: 3 },
+              { label: 'b', pic: '🍿', caption: 'popcorn', ans: 1 },
+              { label: 'c', pic: '🍝', caption: 'pasta', ans: 4 },
+              { label: 'd', pic: '🥳🎂', caption: 'party', ans: 2 }
+            ]
+          },
+          {
+            type: 'yesno',
+            title: 'Task 2. Listen and circle Yes or No.',
+            items: [
+              { id: 1, text: '1. The popcorn is yummy.', audio: 'Number 1. The popcorn is yummy.', ans: 'Yes' },
+              { id: 2, text: '2. I like pizza.', audio: 'Number 2. I do not like pizza. I like pasta.', ans: 'No' },
+              { id: 3, text: '3. Bill likes pasta.', audio: 'Number 3. Bill likes pasta.', ans: 'Yes' },
+              { id: 4, text: '4. The pasta is yummy.', audio: 'Number 4. The pizza is yummy.', ans: 'No' }
+            ]
+          },
+          {
+            type: 'write',
+            title: 'Task 3. Listen and complete the sentences.',
+            wordBank: ['popcorn', 'yummy', 'party', 'pizza'],
+            items: [
+              { id: 1, before: '1. I like', after: '.', audio: 'Number 1. I like popcorn.', ans: 'popcorn' },
+              { id: 2, before: '2. The pasta is', after: '.', audio: 'Number 2. The pasta is yummy.', ans: 'yummy' },
+              { id: 3, before: '3. We are at the birthday', after: '.', audio: 'Number 3. We are at the birthday party.', ans: 'party' },
+              { id: 4, before: '4. The', after: 'is yummy.', audio: 'Number 4. The pizza is yummy.', ans: 'pizza' }
+            ]
+          }
+        ]
+      },
+      {
+        unit: 2,
+        title: 'Unit 2: In The Backyard',
+        tasks: [
+          {
+            type: 'tick_ab',
+            title: 'Task 1. Listen and tick (✓) a or b.',
+            rows: [
+              { id: 1, audio: 'Number 1. She is flying a kite.', a: { pic: '👧🪁', label: 'a. flying a kite' }, b: { pic: '👦🚲', label: 'b. riding a bike' }, ans: 'a' },
+              { id: 2, audio: 'Number 2. Look! There is a kitten.', a: { pic: '🏡🌿', label: 'a. yard' }, b: { pic: '🐱', label: 'b. kitten' }, ans: 'b' },
+              { id: 3, audio: 'Number 3. She is playing with a kitten.', a: { pic: '🐱', label: 'a. kitten' }, b: { pic: '🪁', label: 'b. kite' }, ans: 'a' },
+              { id: 4, audio: 'Number 4. He is in the yard.', a: { pic: '🚲', label: 'a. bike' }, b: { pic: '🏡🌳', label: 'b. yard' }, ans: 'b' }
+            ]
+          },
+          {
+            type: 'match',
+            title: 'Task 2. Listen and match (1–4 to a–d).',
+            prompts: [
+              { num: 1, audio: 'Number 1. Kate is playing with a kitten.', ans: 'b' },
+              { num: 2, audio: 'Number 2. He is riding a bike.', ans: 'd' },
+              { num: 3, audio: 'Number 3. She is flying a kite.', ans: 'a' },
+              { num: 4, audio: 'Number 4. Ken is in the yard.', ans: 'c' }
+            ],
+            choices: [
+              { key: 'a', pic: '👧🪁', label: 'a. flying a kite' },
+              { key: 'b', pic: '👧🐱', label: 'b. playing with a kitten' },
+              { key: 'c', pic: '👦🏡', label: 'c. in the yard' },
+              { key: 'd', pic: '👦🚲', label: 'd. riding a bike' }
+            ]
+          },
+          {
+            type: 'circle_choice',
+            title: 'Task 3. Listen and circle.',
+            items: [
+              { id: 1, prefix: '1. She is (', optA: 'flying a kite', optB: 'riding a bike', suffix: ').', audio: 'Number 1. She is flying a kite.', ans: 'flying a kite' },
+              { id: 2, prefix: '2. Is he flying a kite? (', optA: 'Yes, he is.', optB: "No, he isn't.", suffix: ')', audio: "Number 2. Is he flying a kite? No, he isn't. He is riding a bike.", ans: "No, he isn't." },
+              { id: 3, prefix: '3. Kate is playing with a (', optA: 'kitten', optB: 'puppy', suffix: ').', audio: 'Number 3. Kate is playing with a kitten.', ans: 'kitten' },
+              { id: 4, prefix: '4. Where is Ken? He is in the (', optA: 'yard', optB: 'house', suffix: ').', audio: 'Number 4. Where is Ken? He is in the yard.', ans: 'yard' }
+            ]
+          }
+        ]
+      },
+      {
+        unit: 3,
+        title: 'Unit 3: At The Seaside',
+        tasks: [
+          {
+            type: 'number',
+            title: 'Task 1. Listen and number (1–4).',
+            audios: [
+              { num: 1, text: 'Number 1. Look at the sandcastle.' },
+              { num: 2, text: 'Number 2. I can see the sea.' },
+              { num: 3, text: 'Number 3. Look at the sail.' },
+              { num: 4, text: 'Number 4. We are at the seaside.' }
+            ],
+            cards: [
+              { label: 'A', pic: '⛵', caption: 'sail', ans: 3 },
+              { label: 'B', pic: '🏰🏖️', caption: 'sandcastle', ans: 1 },
+              { label: 'C', pic: '🌊', caption: 'sea', ans: 2 },
+              { label: 'D', pic: '🏖️🌴', caption: 'seaside', ans: 4 }
+            ]
+          },
+          {
+            type: 'tick_cross',
+            title: 'Task 2. Listen and tick (✓) or cross (✗).',
+            cards: [
+              { label: 'a', pic: '🌊', caption: 'sea', audio: 'a. I can see the sea.', ans: 'tick' },
+              { label: 'b', pic: '⛵', caption: 'sail', audio: 'b. Look at the sandcastle.', ans: 'cross' },
+              { label: 'c', pic: '🏰', caption: 'sandcastle', audio: 'c. Look at the sandcastle.', ans: 'tick' },
+              { label: 'd', pic: '🏡', caption: 'house', audio: 'd. We are at the seaside.', ans: 'cross' }
+            ]
+          },
+          {
+            type: 'circle_abc',
+            title: 'Task 3. Listen and circle A, B or C.',
+            rows: [
+              { id: 1, audio: 'Number 1. I can see a sandcastle.', A: '⛵ sail', B: '🌊 sea', C: '🏰 sandcastle', ans: 'C' },
+              { id: 2, audio: 'Number 2. Look at the sea.', A: '🌊 sea', B: '🏰 sandcastle', C: '⛵ sail', ans: 'A' },
+              { id: 3, audio: 'Number 3. We are at the seaside.', A: '🏖️ seaside', B: '🏡 yard', C: '🥳 party', ans: 'A' },
+              { id: 4, audio: 'Number 4. Look at the sail.', A: '⛵ sail', B: '🏰 sandcastle', C: '🌊 sea', ans: 'A' }
+            ]
+          }
+        ]
+      },
+      {
+        unit: 4,
+        title: 'Unit 4: In The Countryside',
+        tasks: [
+          {
+            type: 'tick_cross',
+            title: 'Task 1. Listen and tick (✓) or cross (✗).',
+            cards: [
+              { label: 'a', pic: '🌈', caption: 'rainbow', audio: 'a. I can see a rainbow.', ans: 'tick' },
+              { label: 'b', pic: '🛣️', caption: 'road', audio: 'b. There is a river.', ans: 'cross' },
+              { label: 'c', pic: '🏞️', caption: 'river', audio: 'c. Look at the river.', ans: 'tick' },
+              { label: 'd', pic: '🌾🚜', caption: 'countryside', audio: 'd. We are at the seaside.', ans: 'cross' }
+            ]
+          },
+          {
+            type: 'tick_abc',
+            title: 'Task 2. Listen and tick (✓) a, b or c.',
+            rows: [
+              { id: 1, audio: 'Number 1. I can see a rainbow.', a: '🌈 rainbow', b: '🌊 sea', c: '🛣️ road', ans: 'a' },
+              { id: 2, audio: 'Number 2. Look at the river.', a: '🏞️ river', b: '⛵ sail', c: '🎂 cake', ans: 'a' },
+              { id: 3, audio: 'Number 3. There is a road.', a: '🐱 kitten', b: '🚲 bike', c: '🛣️ road', ans: 'c' },
+              { id: 4, audio: 'Number 4. We are in the countryside.', a: '🌾 countryside', b: '🏖️ seaside', c: '🏫 classroom', ans: 'a' }
+            ]
+          },
+          {
+            type: 'write',
+            title: 'Task 3. Listen and write.',
+            wordBank: ['rainbow', 'river', 'countryside', 'village'],
+            items: [
+              { id: 1, before: '1. I can see a', after: '.', audio: 'Number 1. I can see a rainbow.', ans: 'rainbow' },
+              { id: 2, before: "2. There's a", after: 'near the road.', audio: 'Number 2. There is a river near the road.', ans: 'river' },
+              { id: 3, before: '3. Look at the', after: '.', audio: 'Number 3. Look at the countryside.', ans: 'countryside' },
+              { id: 4, before: '4. We are in the', after: '.', audio: 'Number 4. We are in the village.', ans: 'village' }
+            ]
+          }
+        ]
+      },
+      {
+        unit: 5,
+        title: 'Unit 5: In The Classroom',
+        tasks: [
+          {
+            type: 'match',
+            title: 'Task 1. Listen and match (1–4 to a–d).',
+            prompts: [
+              { num: 1, audio: 'Number 1. He is colouring a square.', ans: 'a' },
+              { num: 2, audio: 'Number 2. She is doing a quiz.', ans: 'd' },
+              { num: 3, audio: 'Number 3. He is answering a question.', ans: 'c' },
+              { num: 4, audio: 'Number 4. We are in the classroom.', ans: 'b' }
+            ],
+            choices: [
+              { key: 'a', pic: '🟩', label: 'a. square' },
+              { key: 'b', pic: '🏫', label: 'b. classroom' },
+              { key: 'c', pic: '❓', label: 'c. question' },
+              { key: 'd', pic: '📝', label: 'd. quiz' }
+            ]
+          },
+          {
+            type: 'number',
+            title: 'Task 2. Listen and number (1–4).',
+            audios: [
+              { num: 1, text: 'Number 1. She is doing a quiz.' },
+              { num: 2, text: 'Number 2. He is answering a question.' },
+              { num: 3, text: 'Number 3. She is colouring a square.' },
+              { num: 4, text: 'Number 4. She is in the classroom.' }
+            ],
+            cards: [
+              { label: 'a', pic: '🙋‍♂️', caption: 'answering a question', ans: 2 },
+              { label: 'b', pic: '👧🟥', caption: 'colouring a square', ans: 3 },
+              { label: 'c', pic: '👦📝', caption: 'doing a quiz', ans: 1 },
+              { label: 'd', pic: '👧🏫', caption: 'in the classroom', ans: 4 }
+            ]
+          },
+          {
+            type: 'tick_ab',
+            title: 'Task 3. Listen and tick (✓) a or b.',
+            rows: [
+              { id: 1, audio: 'Number 1. He is doing a quiz.', a: { pic: '👦📝', label: 'a. doing a quiz' }, b: { pic: '👦🟥', label: 'b. colouring a square' }, ans: 'a' },
+              { id: 2, audio: 'Number 2. She is answering a question.', a: { pic: '🙋‍♀️', label: 'a. answering a question' }, b: { pic: '👧📖', label: 'b. reading a book' }, ans: 'a' },
+              { id: 3, audio: 'Number 3. Is he doing a quiz? No, he is not.', a: { pic: '👦✅', label: 'a. Yes' }, b: { pic: '👦❌', label: 'b. No' }, ans: 'b' },
+              { id: 4, audio: 'Number 4. What is she doing? She is playing with a kitten.', a: { pic: '👧🪁', label: 'a. flying a kite' }, b: { pic: '👧🐱', label: 'b. playing with a kitten' }, ans: 'b' }
+            ]
+          }
+        ]
+      },
+      {
+        unit: 6,
+        title: 'Unit 6: On The Farm',
+        tasks: [
+          {
+            type: 'tick_abc',
+            title: 'Task 1. Listen and tick (✓) a, b or c.',
+            rows: [
+              { id: 1, audio: 'Number 1. I can see an ox.', a: '📦 box', b: '🦊 fox', c: '🐂 ox', ans: 'c' },
+              { id: 2, audio: 'Number 2. There is a fox.', a: '🦊 fox', b: '🐂 ox', c: '🚜 farm', ans: 'a' },
+              { id: 3, audio: 'Number 3. Look at the box.', a: '📦 box', b: '🌾 countryside', c: '🦊 fox', ans: 'a' },
+              { id: 4, audio: 'Number 4. We are on the farm.', a: '🚜 farm', b: '📦 box', c: '🐂 ox', ans: 'a' }
+            ]
+          },
+          {
+            type: 'tick_ab',
+            title: 'Task 2. Listen and circle a or b.',
+            rows: [
+              { id: 1, audio: 'Number 1. Is there a fox? No, there is not. There is an ox.', a: { pic: '🐂🚜', label: 'a. ox on the farm' }, b: { pic: '🦊🚜', label: 'b. fox on the farm' }, ans: 'a' },
+              { id: 2, audio: 'Number 2. What is next to the ox? There is a box.', a: { pic: '🦊', label: 'a. fox' }, b: { pic: '📦', label: 'b. box' }, ans: 'b' }
+            ]
+          },
+          {
+            type: 'match',
+            title: 'Task 3. Listen and match (1–4 to a–d).',
+            prompts: [
+              { num: 1, audio: 'Number 1. There is a fox in the box.', ans: 'a' },
+              { num: 2, audio: 'Number 2. There is an ox next to the box.', ans: 'b' },
+              { num: 3, audio: 'Number 3. We are on the farm.', ans: 'c' },
+              { num: 4, audio: 'Number 4. Look at the brown box.', ans: 'd' }
+            ],
+            choices: [
+              { key: 'a', pic: '🦊📦', label: 'a. fox in the box' },
+              { key: 'b', pic: '🐂📦', label: 'b. ox next to the box' },
+              { key: 'c', pic: '🚜🌾', label: 'c. on the farm' },
+              { key: 'd', pic: '📦', label: 'd. brown box' }
+            ]
+          },
+          {
+            type: 'true_false',
+            title: 'Task 4. Listen and tick (✓) True or False.',
+            items: [
+              { id: 1, text: "1. There's a fox in the box.", audio: 'Number 1. There is a fox in the box.', ans: 'True' },
+              { id: 2, text: '2. I can see a cat on the farm.', audio: 'Number 2. I can see an ox on the farm.', ans: 'False' },
+              { id: 3, text: '3. Is there a box? – Yes, there is.', audio: 'Number 3. Is there a box? Yes, there is.', ans: 'True' },
+              { id: 4, text: "4. There isn't a fox on the farm.", audio: 'Number 4. Look! There is a fox on the farm.', ans: 'False' }
+            ]
+          }
+        ]
+      },
+      {
+        unit: 7,
+        title: 'Unit 7: In The Kitchen',
+        tasks: [
+          {
+            type: 'tick_cross',
+            title: 'Task 1. Listen and tick (✓) or cross (✗).',
+            cards: [
+              { label: 'a', pic: '🧃🍊', caption: 'juice', audio: 'a. Pass me the juice, please.', ans: 'tick' },
+              { label: 'b', pic: '🍓🍯', caption: 'jam', audio: 'b. Pass me the jelly, please.', ans: 'cross' },
+              { label: 'c', pic: '🍮', caption: 'jelly', audio: 'c. Pass me the jelly, please.', ans: 'tick' },
+              { label: 'd', pic: '🍳', caption: 'kitchen', audio: 'd. We are in the classroom.', ans: 'cross' }
+            ]
+          },
+          {
+            type: 'number',
+            title: 'Task 2. Listen and number (1–4).',
+            audios: [
+              { num: 1, text: 'Number 1. We are in the kitchen.' },
+              { num: 2, text: 'Number 2. Pass me the jam, please.' },
+              { num: 3, text: 'Number 3. I like juice.' },
+              { num: 4, text: 'Number 4. The jelly is yummy.' }
+            ],
+            cards: [
+              { label: 'a', pic: '🧃🍊', caption: 'juice', ans: 3 },
+              { label: 'b', pic: '🍮', caption: 'jelly', ans: 4 },
+              { label: 'c', pic: '🍓🍯', caption: 'jam', ans: 2 },
+              { label: 'd', pic: '🍳', caption: 'kitchen', ans: 1 }
+            ]
+          },
+          {
+            type: 'match',
+            title: 'Task 3. Listen and match (1–4 to a–d).',
+            prompts: [
+              { num: 1, audio: 'Number 1. Pass me the jelly, please.', ans: 'b' },
+              { num: 2, audio: 'Number 2. We are in the kitchen.', ans: 'a' },
+              { num: 3, audio: 'Number 3. Pass me the jam, please.', ans: 'd' },
+              { num: 4, audio: 'Number 4. Pass me the juice, please.', ans: 'c' }
+            ],
+            choices: [
+              { key: 'a', pic: '🍳', label: 'a. kitchen' },
+              { key: 'b', pic: '🍮', label: 'b. jelly' },
+              { key: 'c', pic: '🧃', label: 'c. juice' },
+              { key: 'd', pic: '🍓🍯', label: 'd. jam' }
+            ]
+          }
+        ]
+      },
+      {
+        unit: 8,
+        title: 'Unit 8: In The Village',
+        tasks: [
+          {
+            type: 'tick_ab',
+            title: 'Task 1. Listen and tick (✓) a or b.',
+            rows: [
+              { id: 1, audio: 'Number 1. I can see a van.', a: { pic: '🚐', label: 'a. van' }, b: { pic: '🚗', label: 'b. car' }, ans: 'a' },
+              { id: 2, audio: 'Number 2. We are in the village.', a: { pic: '🏡🌳', label: 'a. village' }, b: { pic: '🚜', label: 'b. farm' }, ans: 'a' },
+              { id: 3, audio: 'Number 3. They play volleyball in the village.', a: { pic: '⚽', label: 'a. football' }, b: { pic: '🏐', label: 'b. volleyball' }, ans: 'b' },
+              { id: 4, audio: 'Number 4. Can you draw a van? Yes, I can.', a: { pic: '👧🚐✏️', label: 'a. draw a van' }, b: { pic: '👧🚲', label: 'b. ride a bike' }, ans: 'a' }
+            ]
+          },
+          {
+            type: 'match',
+            title: 'Task 2. Listen and match (1–4 to a–d).',
+            prompts: [
+              { num: 1, audio: 'Number 1. They play volleyball in the village.', ans: 'd' },
+              { num: 2, audio: 'Number 2. He can draw a van.', ans: 'a' },
+              { num: 3, audio: 'Number 3. We are in the village.', ans: 'c' },
+              { num: 4, audio: 'Number 4. Look at the yellow van.', ans: 'b' }
+            ],
+            choices: [
+              { key: 'a', pic: '👦🚐✏️', label: 'a. draw a van' },
+              { key: 'b', pic: '🚐', label: 'b. yellow van' },
+              { key: 'c', pic: '🏡🌳', label: 'c. in the village' },
+              { key: 'd', pic: '🏐', label: 'd. play volleyball' }
+            ]
+          },
+          {
+            type: 'write',
+            title: 'Task 3. Listen and write.',
+            wordBank: ['village', 'van', 'volleyball', 'draw'],
+            items: [
+              { id: 1, before: '1. We are in the', after: '.', audio: 'Number 1. We are in the village.', ans: 'village' },
+              { id: 2, before: '2. Can you draw a', after: '?', audio: 'Number 2. Can you draw a van?', ans: 'van' },
+              { id: 3, before: '3. They play', after: 'in the village.', audio: 'Number 3. They play volleyball in the village.', ans: 'volleyball' },
+              { id: 4, before: '4. Can you', after: "a village? – No, I can't.", audio: "Number 4. Can you draw a village? No, I can't.", ans: 'draw' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    let unitResponses = {};
+
+    function prefetchActiveUnitAudio() {
+      const unitObj = LISTENING_UNITS.find(u => u.unit === appState.activeListeningUnit);
+      if (!unitObj) return;
+      const badge = document.getElementById('prefetch-text');
+      if (badge) badge.textContent = `Pre-loading Unit ${unitObj.unit} (Aoede)...`;
+      const lines = [];
+      unitObj.tasks.forEach(t => {
+        if (t.audios) t.audios.forEach(a => lines.push(a.text));
+        if (t.items) t.items.forEach(i => lines.push(i.audio));
+        if (t.rows) t.rows.forEach(r => lines.push(r.audio));
+        if (t.prompts) t.prompts.forEach(p => lines.push(p.audio));
+        if (t.cards) t.cards.forEach(c => { if (c.audio) lines.push(c.audio); });
+      });
+      AudioManager.prefetchList(lines, () => {
+        if (badge && appState.activeListeningUnit === unitObj.unit) {
+          badge.textContent = `Unit ${unitObj.unit} Ready (0ms Instant)!`;
+        }
+      });
+    }
+
+    function renderListeningUnitBar() {
+      document.getElementById('listening-unit-bar').innerHTML = LISTENING_UNITS.map(u => {
+        const active = u.unit === appState.activeListeningUnit;
+        return `
+          <button
+            onclick="selectListeningUnit(${u.unit})"
+            class="px-2.5 py-2 rounded-2xl font-display font-bold text-xs sm:text-sm transition cursor-pointer ${active ? 'bg-strawberry text-white shadow-kawaii-pink' : 'bg-white text-cocoa border-2 border-peach hover:bg-peach/40'}"
+          >
+            Unit ${u.unit}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectListeningUnit(unitNum) {
+      AudioManager.stopAll();
+      appState.activeListeningUnit = unitNum;
+      unitResponses = {};
+      playSfx('pop');
+      renderListeningUnitBar();
+      renderListeningUnitWorkspace();
+      prefetchActiveUnitAudio();
+    }
+
+    function playTaskSequence(tIdx, btnEl) {
+      const unitObj = LISTENING_UNITS.find(u => u.unit === appState.activeListeningUnit);
+      const task = unitObj.tasks[tIdx];
+      let lines = [];
+      if (task.audios) lines = task.audios.map(a => a.text);
+      else if (task.items) lines = task.items.map(i => i.audio);
+      else if (task.rows) lines = task.rows.map(r => r.audio);
+      else if (task.prompts) lines = task.prompts.map(p => p.audio);
+      else if (task.cards) lines = task.cards.map(c => c.audio);
+      AudioManager.playSequence(lines, btnEl);
+    }
+
+    function renderListeningUnitWorkspace() {
+      const unitObj = LISTENING_UNITS.find(u => u.unit === appState.activeListeningUnit);
+      const ws = document.getElementById('listening-unit-workspace');
+
+      let html = `
+        <div class="bg-peach/45 border-3 border-peach rounded-3xl px-5 py-3 flex items-center justify-between flex-wrap gap-2">
+          <h3 class="font-display font-bold text-lg sm:text-xl text-cocoa">📘 ${unitObj.title}</h3>
+          <span class="text-xs font-extrabold text-cocoaLight">Global Success 2 • Official Worksheet</span>
+        </div>
+      `;
+
+      unitObj.tasks.forEach((task, tIdx) => {
+        html += `
+          <div class="bg-buttercreamLight border-4 border-peach rounded-[2rem] p-4 sm:p-6 shadow-kawaii space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-peach pb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-2xl">🐝</span>
+                <h4 class="font-display font-bold text-base sm:text-xl text-cocoa">${task.title}</h4>
+              </div>
+              <button onclick="playTaskSequence(${tIdx}, this)" class="px-4 py-2 rounded-2xl bg-mint hover:bg-mint/80 font-display font-bold text-xs sm:text-sm text-cocoa flex items-center gap-1.5 shadow-kawaii-sm btn-press cursor-pointer">
+                <span>🔊</span><span>Play Whole Task</span>
+              </button>
+            </div>
+        `;
+
+        if (task.type === 'number') {
+          html += `
+            <div class="flex flex-wrap gap-2">
+              ${task.audios.map(a => `
+                <button onclick="AudioManager.play('${a.text.replace(/'/g, "\\'")}', this)" class="px-3.5 py-2 rounded-2xl bg-white hover:bg-mint/50 border-2 border-mint font-display font-bold text-xs sm:text-sm text-cocoa flex items-center gap-1.5 cursor-pointer">
+                  <span>🔊</span><span>Number ${a.num}</span>
+                </button>
+              `).join('')}
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              ${task.cards.map((c, cIdx) => `
+                <div class="bg-white rounded-3xl p-4 border-3 border-peach text-center space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="w-7 h-7 rounded-full bg-peach font-display font-bold text-xs flex items-center justify-center">${c.label}</span>
+                    <select onchange="recordTaskAns(${tIdx}, '${cIdx}', Number(this.value))" class="px-2.5 py-1 rounded-xl bg-buttercream border-2 border-strawberry font-display font-bold text-sm text-cocoa cursor-pointer">
+                      <option value="">#?</option>
+                      <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+                    </select>
+                  </div>
+                  <div class="text-5xl py-1">${c.pic}</div>
+                  <div class="text-xs font-extrabold text-cocoaLight">${c.caption}</div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else if (task.type === 'yesno' || task.type === 'true_false') {
+          const opt1 = task.type === 'yesno' ? 'Yes' : 'True';
+          const opt2 = task.type === 'yesno' ? 'No' : 'False';
+          html += `<div class="space-y-2.5">`;
+          task.items.forEach((it, idx) => {
+            html += `
+              <div class="bg-white rounded-2xl p-3.5 border-2 border-peach flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <button onclick="AudioManager.play('${it.audio.replace(/'/g, "\\'")}', this)" class="px-3 py-1.5 rounded-xl bg-mint font-display font-bold text-xs text-cocoa cursor-pointer shrink-0">🔊 Listen</button>
+                  <span class="font-bold text-sm sm:text-base text-cocoa">${it.text}</span>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="pickBtnChoice(this, ${tIdx}, '${idx}', '${opt1}')" class="choice-grp-${tIdx}-${idx} px-4 py-1.5 rounded-xl bg-buttercream border-2 border-peach font-display font-bold text-sm cursor-pointer">${opt1}</button>
+                  <button onclick="pickBtnChoice(this, ${tIdx}, '${idx}', '${opt2}')" class="choice-grp-${tIdx}-${idx} px-4 py-1.5 rounded-xl bg-buttercream border-2 border-peach font-display font-bold text-sm cursor-pointer">${opt2}</button>
+                </div>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        } else if (task.type === 'write') {
+          html += `
+            <div class="flex flex-wrap items-center gap-2 bg-white px-3.5 py-2 rounded-2xl border-2 border-mint">
+              <span class="text-xs font-extrabold text-cocoaLight">Word Bank:</span>
+              ${task.wordBank.map(w => `<span class="px-2.5 py-0.5 rounded-lg bg-buttercream font-display font-bold text-xs text-strawberryDark">${w}</span>`).join('')}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${task.items.map((it, idx) => `
+                <div class="bg-white rounded-2xl p-3.5 border-2 border-peach space-y-2">
+                  <button onclick="AudioManager.play('${it.audio.replace(/'/g, "\\'")}', this)" class="px-3 py-1 rounded-xl bg-mint font-display font-bold text-xs text-cocoa cursor-pointer">🔊 Sentence ${it.id}</button>
+                  <div class="flex flex-wrap items-center gap-1.5 font-bold text-sm sm:text-base text-cocoa">
+                    <span>${it.before}</span>
+                    <input type="text" oninput="recordTaskAns(${tIdx}, '${idx}', this.value.trim().toLowerCase())" placeholder="..." class="w-28 px-2.5 py-1 rounded-xl bg-buttercream border-2 border-strawberry font-display font-bold text-center text-strawberryDark outline-none" />
+                    <span>${it.after}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else if (task.type === 'tick_ab') {
+          html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">`;
+          task.rows.forEach((r, idx) => {
+            html += `
+              <div class="bg-white rounded-2xl p-3.5 border-2 border-peach space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-display font-bold text-sm text-cocoa">Question ${r.id}</span>
+                  <button onclick="AudioManager.play('${r.audio.replace(/'/g, "\\'")}', this)" class="px-3 py-1 rounded-xl bg-mint font-display font-bold text-xs cursor-pointer">🔊 Listen</button>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="pickBtnChoice(this, ${tIdx}, '${idx}', 'a')" class="choice-grp-${tIdx}-${idx} p-2.5 rounded-2xl bg-buttercream border-2 border-peach text-center cursor-pointer">
+                    <div class="text-3xl">${r.a.pic}</div>
+                    <div class="text-xs font-bold mt-1">${r.a.label}</div>
+                  </button>
+                  <button onclick="pickBtnChoice(this, ${tIdx}, '${idx}', 'b')" class="choice-grp-${tIdx}-${idx} p-2.5 rounded-2xl bg-buttercream border-2 border-peach text-center cursor-pointer">
+                    <div class="text-3xl">${r.b.pic}</div>
+                    <div class="text-xs font-bold mt-1">${r.b.label}</div>
+                  </button>
+                </div>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        } else if (task.type === 'tick_cross') {
+          html += `<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">`;
+          task.cards.forEach((c, idx) => {
+            html += `
+              <div class="bg-white rounded-3xl p-3.5 border-2 border-peach text-center space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-display font-bold text-xs px-2 py-0.5 rounded-full bg-peach">${c.label}</span>
+                  <button onclick="AudioManager.play('${c.audio.replace(/'/g, "\\'")}', this)" class="px-2.5 py-1 rounded-xl bg-mint text-xs font-bold cursor-pointer">🔊</button>
+                </div>
+                <div class="text-4xl">${c.pic}</div>
+                <div class="text-xs font-bold text-cocoaLight">${c.caption}</div>
+                <div class="flex justify-center gap-2">
+                  <button onclick="pickBtnChoice(this, ${tIdx}, '${idx}', 'tick')" class="choice-grp-${tIdx}-${idx} px-3 py-1 rounded-xl bg-buttercream border-2 border-peach font-bold text-sm cursor-pointer">✓</button>
+                  <button onclick="pickBtnChoice(this, ${tIdx}, '${idx}', 'cross')" class="choice-grp-${tIdx}-${idx} px-3 py-1 rounded-xl bg-buttercream border-2 border-peach font-bold text-sm cursor-pointer">✗</button>
+                </div>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        } else if (task.type === 'match') {
+          html += `
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              ${task.choices.map(ch => `
+                <div class="bg-white rounded-2xl p-2.5 border-2 border-lavender text-center">
+                  <div class="text-3xl">${ch.pic}</div>
+                  <div class="text-xs font-extrabold text-cocoa mt-1">${ch.label}</div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              ${task.prompts.map((p, idx) => `
+                <div class="bg-white rounded-2xl p-3 border-2 border-peach flex items-center justify-between gap-2">
+                  <button onclick="AudioManager.play('${p.audio.replace(/'/g, "\\'")}', this)" class="px-2.5 py-1 rounded-xl bg-mint font-display font-bold text-xs cursor-pointer">🔊 #${p.num}</button>
+                  <select onchange="recordTaskAns(${tIdx}, '${idx}', this.value)" class="px-2 py-1 rounded-xl bg-buttercream border-2 border-strawberry font-display font-bold text-xs cursor-pointer">
+                    <option value="">Match?</option>
+                    <option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option>
+                  </select>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else if (task.type === 'circle_choice') {
+          html += `<div class="space-y-2.5">`;
+          task.items.forEach((it, idx) => {
+            html += `
+              <div class="bg-white rounded-2xl p-3.5 border-2 border-peach flex flex-wrap items-center gap-2">
+                <button onclick="AudioManager.play('${it.audio.replace(/'/g, "\\'")}', this)" class="px-3 py-1 rounded-xl bg-mint font-display font-bold text-xs cursor-pointer">🔊 Listen</button>
+                <span class="font-bold text-sm sm:text-base text-cocoa">${it.prefix}</span>
+                <button onclick="pickBtnChoice(this, ${tIdx}, '${idx}', '${it.optA.replace(/'/g, "\\'")}')" class="choice-grp-${tIdx}-${idx} px-3 py-1 rounded-xl bg-buttercream border-2 border-peach font-display font-bold text-xs sm:text-sm cursor-pointer">${it.optA}</button>
+                <span class="font-bold text-cocoa">/</span>
+                <button onclick="pickBtnChoice(this, ${tIdx}, '${idx}', '${it.optB.replace(/'/g, "\\'")}')" class="choice-grp-${tIdx}-${idx} px-3 py-1 rounded-xl bg-buttercream border-2 border-peach font-display font-bold text-xs sm:text-sm cursor-pointer">${it.optB}</button>
+                <span class="font-bold text-sm sm:text-base text-cocoa">${it.suffix}</span>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        } else if (task.type === 'circle_abc' || task.type === 'tick_abc') {
+          const isABC = task.type === 'circle_abc';
+          const keys = isABC ? ['A', 'B', 'C'] : ['a', 'b', 'c'];
+          html += `<div class="space-y-2.5">`;
+          task.rows.forEach((r, idx) => {
+            html += `
+              <div class="bg-white rounded-2xl p-3 border-2 border-peach flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="font-display font-bold text-sm text-cocoa">#${r.id}</span>
+                  <button onclick="AudioManager.play('${r.audio.replace(/'/g, "\\'")}', this)" class="px-3 py-1 rounded-xl bg-mint font-display font-bold text-xs cursor-pointer">🔊 Listen</button>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  ${keys.map(k => `
+                    <button onclick="pickBtnChoice(this, ${tIdx}, '${idx}', '${k}')" class="choice-grp-${tIdx}-${idx} px-3 py-1.5 rounded-xl bg-buttercream border-2 border-peach font-display font-bold text-xs sm:text-sm cursor-pointer">
+                      ${k}. ${r[k]}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        }
+
+        html += `
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+              <button onclick="checkListeningTask(${tIdx})" class="px-5 py-2 rounded-2xl bg-strawberry hover:bg-strawberryDark text-white font-display font-bold text-sm shadow-kawaii-pink btn-press cursor-pointer">
+                Check Task ✅
+              </button>
+              <div id="task-fb-${tIdx}" class="font-display font-bold text-sm text-cocoa"></div>
+            </div>
+          </div>
+        `;
+      });
+
+      ws.innerHTML = html;
+    }
+
+    function recordTaskAns(tIdx, key, val) {
+      if (!unitResponses[tIdx]) unitResponses[tIdx] = {};
+      unitResponses[tIdx][key] = val;
+    }
+
+    function pickBtnChoice(btnEl, tIdx, key, val) {
+      playSfx('pop');
+      recordTaskAns(tIdx, key, val);
+      document.querySelectorAll(`.choice-grp-${tIdx}-${key}`).forEach(b => {
+        b.classList.remove('bg-strawberry', 'text-white', 'border-strawberry');
+        b.classList.add('bg-buttercream', 'border-peach');
+      });
+      btnEl.classList.remove('bg-buttercream', 'border-peach');
+      btnEl.classList.add('bg-strawberry', 'text-white', 'border-strawberry');
+    }
+
+    function checkListeningTask(tIdx) {
+      const unitObj = LISTENING_UNITS.find(u => u.unit === appState.activeListeningUnit);
+      const task = unitObj.tasks[tIdx];
+      const resp = unitResponses[tIdx] || {};
+      const list = task.cards || task.items || task.rows || task.prompts;
+      let correct = 0;
+
+      list.forEach((item, idx) => {
+        const expected = String(item.ans).toLowerCase().trim();
+        const actual = String(resp[idx] || '').toLowerCase().trim();
+        if (expected === actual) correct++;
+      });
+
+      const fb = document.getElementById(`task-fb-${tIdx}`);
+      if (correct === list.length) {
+        fb.textContent = `🎉 Amazing! ${correct}/${list.length} correct! +10 🥕`;
+        addCarrots(10);
+        playSfx('success');
+        AudioManager.play(`Wonderful job, ${appState.nickname}! Full marks!`);
+      } else {
+        fb.textContent = `🌸 ${correct}/${list.length} right. Listen again and check!`;
+        playSfx('gentle');
+      }
+    }
+
+    // ==========================================
+    // 6. EXPANDED SPEAKING: PANORAMA + NEGATIVE Q&A + COLOUR/SIZE ADJECTIVES
+    // ==========================================
+    const PANORAMA_HOTSPOTS = [
+      { key: 'village', num: 1, x: 9, y: 36, emoji: '🏡', badge: 'What can you see?', q: 'What can you see?', a: 'I can see the village.', tip: '💡 Vibrate your lower lip on "v" in village!' },
+      { key: 'ox', num: 2, x: 22, y: 58, emoji: '🐂', badge: 'Big Brown Ox', q: "What's under the tree?", a: 'There is a big brown ox under the tree.', tip: '💡 Stress "big brown ox" clearly!' },
+      { key: 'fox', num: 3, x: 35, y: 55, emoji: '🦊', badge: 'Orange Fox', q: 'What can you see next to the tree?', a: 'There is an orange fox next to the tree.', tip: '💡 Link "an_orange_fox" smoothly!' },
+      { key: 'box', num: 4, x: 34, y: 65, emoji: '📦', badge: 'Wooden Box', q: "What's next to the fox?", a: 'There is a brown box next to the fox.', tip: '💡 Crisp /ks/ sound at the end of box!' },
+      { key: 'quiz', num: 5, x: 11, y: 78, emoji: '📝', badge: 'Doing a quiz', q: "What's she doing?", a: 'She is doing a quiz.', tip: '💡 Rounded /kw/ sound in quiz!' },
+      { key: 'square', num: 6, x: 28, y: 81, emoji: '🟥', badge: 'Red Square', q: "What's he doing?", a: 'He is colouring a red square.', tip: '💡 Say "red square" with a clear /skw/!' },
+      { key: 'question', num: 7, x: 45, y: 67, emoji: '🙋‍♀️', badge: 'Answering a question', q: "What's she doing?", a: 'She is answering a question.', tip: '💡 Silent "w" in answering!' },
+      { key: 'bike', num: 8, x: 60, y: 71, emoji: '🚲', badge: 'Red Bike', q: "What's he doing?", a: 'He is riding a red bike.', tip: '💡 Crisp /k/ ending on bike!' },
+      { key: 'river', num: 9, x: 52, y: 52, emoji: '🏞️', badge: 'Blue River', q: 'What can you see in the village?', a: 'I can see a blue river.', tip: '💡 Pronounce the middle "v" in river!' },
+      { key: 'rainbow', num: 10, x: 69, y: 20, emoji: '🌈', badge: 'Sky Blue & Rainbow', q: 'What can you see in the sky?', a: 'There is a rainbow in the sky blue sky.', tip: '💡 Smooth /eɪ/ sound in rainbow!' },
+      { key: 'van', num: 11, x: 80, y: 44, emoji: '🚐', badge: 'Yellow Van', q: 'Is there a yellow van near the road?', a: 'Yes, there is. There is a yellow van.', tip: '💡 Clear "v" sound at the start of van!' },
+      { key: 'kite', num: 12, x: 85, y: 57, emoji: '🪁', badge: 'Colourful Kite', q: "What's she doing?", a: 'She is flying a colourful kite.', tip: '💡 Crisp /t/ ending on kite!' },
+      { key: 'kitten', num: 13, x: 76, y: 83, emoji: '🐱', badge: 'Cute Kitten', q: "What's she doing?", a: 'She is playing with a cute kitten.', tip: '💡 Clear /t/ in the middle of kitten!' },
+      { key: 'volleyball', num: 14, x: 90, y: 79, emoji: '🏐', badge: 'Can he draw...?', q: 'What can he draw?', a: 'He can draw a volleyball.', tip: '💡 Three syllables: vol - ley - ball!' }
+    ];
+
+    const NEGATIVE_QA_CARDS = [
+      { key: 'neg_ox', emoji: '🐂🌳', q: 'Is there a fox under the tree?', a: "No, there isn't. There is a big brown ox.", tip: '💡 Pause gently after "No, there isn\'t."' },
+      { key: 'neg_box', emoji: '📦🦊', q: 'Is there a cat next to the fox?', a: "No, there isn't. There is a box.", tip: '💡 Stress "box" with a crisp /ks/ sound!' },
+      { key: 'neg_van', emoji: '🚐🛣️', q: 'Is there a car near the road?', a: "No, there isn't. There is a yellow van.", tip: '💡 Vibrate your lip on "v" in van!' },
+      { key: 'neg_kitten', emoji: '👧🐱', q: 'Is there a puppy with the girl?', a: "No, there isn't. There is a cute kitten.", tip: '💡 Clear /t/ in kitten!' },
+      { key: 'neg_river', emoji: '🏞️🏡', q: 'Is there a sea in the village?', a: "No, there isn't. There is a river.", tip: '💡 Pronounce "river" clearly!' },
+      { key: 'neg_kite', emoji: '👧🪁', q: 'Is she riding a bike?', a: "No, she isn't. She is flying a kite.", tip: '💡 Use "she isn\'t" for a girl!' }
+    ];
+
+    const ADJECTIVE_CARDS = [
+      { key: 'adj_ox', emoji: '🐂🌳', title: 'Big Brown Ox', q: 'What can you see under the green tree?', a: 'I can see a big brown ox under the green tree.', tip: '💡 Adjectives come before the noun: big brown ox!' },
+      { key: 'adj_square', emoji: '👦🟥', title: 'Red Square', q: 'What is the boy colouring?', a: 'He is colouring a red square on white paper.', tip: '💡 Say "red square" smoothly!' },
+      { key: 'adj_sky', emoji: '🌤️🌈', title: 'Sky Blue & Rainbow', q: 'What colour is the sky?', a: 'The sky is sky blue with a bright rainbow.', tip: '💡 Clear /skaɪ bluː/ for sky blue!' },
+      { key: 'adj_van', emoji: '🚐💛', title: 'Small Yellow Van', q: 'What can you see on the road?', a: 'There is a small yellow van near the village.', tip: '💡 Stress "small yellow van"!' },
+      { key: 'adj_fox', emoji: '🦊📦', title: 'Orange Fox & Wooden Box', q: 'Where is the orange fox?', a: 'An orange fox is next to a brown wooden box.', tip: '💡 Link "an_orange_fox"!' },
+      { key: 'adj_bike', emoji: '👦🚲', title: 'Shiny Red Bike', q: 'What is the boy riding?', a: 'He is riding a shiny red bike.', tip: '💡 Say "shiny red bike" cheerfully!' }
+    ];
+
+    let currentSpeakingCoach = PANORAMA_HOTSPOTS[0];
+
+    function renderSpeakingStages() {
+      // 1. Panorama pins & chips
+      document.getElementById('panorama-hotspots-layer').innerHTML = PANORAMA_HOTSPOTS.map(h => `
+        <button
+          id="pin-${h.key}"
+          onclick="selectSpeakingItem('panorama', '${h.key}')"
+          style="left:${h.x}%; top:${h.y}%;"
+          class="hotspot-dot absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-buttercream border-2 border-strawberry font-display font-bold text-xs text-cocoa shadow-kawaii-sm flex items-center justify-center cursor-pointer"
+        >
+          ${h.num}
+        </button>
+      `).join('');
+
+      document.getElementById('panorama-quick-chips').innerHTML = PANORAMA_HOTSPOTS.map(h => `
+        <button onclick="selectSpeakingItem('panorama', '${h.key}')" class="px-2.5 py-1 rounded-xl bg-white hover:bg-peach/50 border border-peach font-display font-bold text-xs text-cocoa cursor-pointer">
+          #${h.num} ${h.emoji}
+        </button>
+      `).join('');
+
+      // 2. Negative Q&A cards
+      document.getElementById('negative-qa-grid').innerHTML = NEGATIVE_QA_CARDS.map(c => `
+        <div onclick="selectSpeakingItem('negative', '${c.key}')" class="p-4 rounded-2xl bg-white hover:bg-peach/30 border-2 border-peach cursor-pointer transition space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-3xl">${c.emoji}</span>
+            <button onclick="event.stopPropagation(); AudioManager.play('${c.a.replace(/'/g, "\\'")}', this)" class="px-2.5 py-1 rounded-xl bg-mint font-display font-bold text-xs cursor-pointer">🔊 Hear</button>
+          </div>
+          <p class="text-xs font-extrabold text-cocoaLight">❓ ${c.q}</p>
+          <p class="font-display font-bold text-sm sm:text-base text-strawberryDark">💬 ${c.a}</p>
+        </div>
+      `).join('');
+
+      // 3. Colour & Size Adjective cards
+      document.getElementById('adjective-cards-grid').innerHTML = ADJECTIVE_CARDS.map(c => `
+        <div onclick="selectSpeakingItem('adjectives', '${c.key}')" class="p-4 rounded-2xl bg-white hover:bg-lavender/25 border-2 border-lavender cursor-pointer transition space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-display font-bold text-sm text-cocoa">${c.emoji} ${c.title}</span>
+            <button onclick="event.stopPropagation(); AudioManager.play('${c.a.replace(/'/g, "\\'")}', this)" class="px-2.5 py-1 rounded-xl bg-mint font-display font-bold text-xs cursor-pointer">🔊 Hear</button>
+          </div>
+          <p class="font-display font-bold text-sm sm:text-base text-strawberryDark">💬 ${c.a}</p>
+        </div>
+      `).join('');
+
+      selectSpeakingItem('panorama', 'village', false);
+    }
+
+    function setSpeakingMode(mode) {
+      AudioManager.stopAll();
+      appState.speakingMode = mode;
+      playSfx('pop');
+
+      document.getElementById('sp-stage-panorama').classList.toggle('hidden', mode !== 'panorama');
+      document.getElementById('sp-stage-negative').classList.toggle('hidden', mode !== 'negative');
+      document.getElementById('sp-stage-adjectives').classList.toggle('hidden', mode !== 'adjectives');
+
+      ['panorama', 'negative', 'adjectives'].forEach(m => {
+        const btn = document.getElementById(`sp-mode-${m}`);
+        btn.className = m === mode
+          ? 'flex-1 sm:flex-initial px-4 py-2.5 rounded-2xl font-display font-bold text-xs sm:text-sm bg-strawberry text-white shadow-kawaii-pink cursor-pointer'
+          : 'flex-1 sm:flex-initial px-4 py-2.5 rounded-2xl font-display font-bold text-xs sm:text-sm bg-white text-cocoa border-2 border-peach cursor-pointer';
+      });
+
+      if (mode === 'negative') selectSpeakingItem('negative', NEGATIVE_QA_CARDS[0].key, false);
+      if (mode === 'adjectives') selectSpeakingItem('adjectives', ADJECTIVE_CARDS[0].key, false);
+      if (mode === 'panorama') selectSpeakingItem('panorama', PANORAMA_HOTSPOTS[0].key, false);
+    }
+
+    function selectSpeakingItem(source, key, autoPlay = true) {
+      let item = null;
+      if (source === 'panorama') {
+        item = PANORAMA_HOTSPOTS.find(h => h.key === key);
+        document.querySelectorAll('.hotspot-dot').forEach(el => el.classList.remove('hotspot-active'));
+        const pin = document.getElementById(`pin-${key}`);
+        if (pin) pin.classList.add('hotspot-active');
+        document.getElementById('scene-selected-tag').textContent = `Selected: #${item.num} ${item.emoji}`;
+      } else if (source === 'negative') {
+        item = NEGATIVE_QA_CARDS.find(c => c.key === key);
+      } else {
+        item = ADJECTIVE_CARDS.find(c => c.key === key);
+      }
+      if (!item) return;
+
+      currentSpeakingCoach = item;
+      document.getElementById('speaking-pattern-badge').textContent = item.badge || item.title || 'Negative Q&A';
+      document.getElementById('speaking-emoji').textContent = item.emoji;
+      document.getElementById('speaking-question').textContent = item.q;
+      document.getElementById('speaking-answer').textContent = item.a;
+      document.getElementById('speaking-phonetic-tip').textContent = item.tip;
+      document.getElementById('pronunciation-result').classList.add('hidden');
+
+      if (autoPlay) {
+        AudioManager.playSequence([item.q, item.a]);
+      }
+    }
+
+    // Speech Recognition & Pronunciation Scorer
+    let recognition = null;
+    let isRecording = false;
+
+    function toggleSpeechRecognition() {
+      AudioManager.stopAll();
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        scoreSpokenText(currentSpeakingCoach.a);
+        return;
+      }
+      if (isRecording && recognition) {
+        recognition.stop();
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.lang = 'en-GB';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        isRecording = true;
+        document.getElementById('mic-icon').textContent = '⏹️';
+        document.getElementById('mic-btn-label').textContent = 'Listening... Speak Now!';
+        document.getElementById('mic-status').textContent = '🎙️ Read the target sentence clearly...';
+      };
+
+      recognition.onresult = (event) => {
+        const spoken = event.results[0][0].transcript;
+        scoreSpokenText(spoken);
+      };
+
+      recognition.onerror = () => {
+        document.getElementById('mic-status').textContent = '🐰 Could not hear clearly. Try again or tap Hear A!';
+      };
+
+      recognition.onend = () => {
+        isRecording = false;
+        document.getElementById('mic-icon').textContent = '🎙️';
+        document.getElementById('mic-btn-label').textContent = 'Tap to Speak & Check Score';
+      };
+
+      recognition.start();
+    }
+
+    function scoreSpokenText(spokenRaw) {
+      const targetWords = currentSpeakingCoach.a.toLowerCase().replace(/[^a-z\s']/g, '').split(/\s+/).filter(Boolean);
+      const spokenWords = spokenRaw.toLowerCase().replace(/[^a-z\s']/g, '').split(/\s+/).filter(Boolean);
+
+      let matched = 0;
+      const missed = [];
+      const chipsHtml = targetWords.map(w => {
+        const ok = spokenWords.includes(w);
+        if (ok) matched++;
+        else missed.push(w);
+        return `
+          <button onclick="AudioManager.play('${w}', null, 0.72)" class="px-2.5 py-1 rounded-xl font-display font-bold text-xs cursor-pointer ${ok ? 'bg-[#8CE99A]/60 text-cocoa' : 'bg-[#FFA8A8]/70 text-cocoa underline'}">
+            ${w} ${ok ? '✓' : '🔊'}
+          </button>
+        `;
+      }).join('');
+
+      const score = Math.round((matched / Math.max(1, targetWords.length)) * 100);
+      document.getElementById('pronunciation-result').classList.remove('hidden');
+      document.getElementById('pronunciation-score-badge').textContent = `${score}% ${score >= 85 ? '🌟' : '💪'}`;
+      document.getElementById('word-feedback-chips').innerHTML = chipsHtml;
+
+      if (score >= 85) {
+        document.getElementById('coach-feedback-box').textContent = `🎉 Super pronunciation, ${appState.nickname}! +5 🥕`;
+        addCarrots(5);
+        playSfx('success');
+        AudioManager.play(`Brilliant pronunciation, ${appState.nickname}!`);
+      } else {
+        document.getElementById('coach-feedback-box').textContent = `🐰 Tap the red word(s) (${missed.join(', ')}) to hear them slowly, then try again!`;
+        playSfx('pop');
+      }
+    }
+
+    // ==========================================
+    // 7. WRITING STUDIO (UNITS 1–8 SPELLING & STORIES)
+    // ==========================================
+    const SPELLING_BANK = [
+      // Unit 1
+      { u: 1, word: 'pizza', emoji: '🍕', clue: 'Round yummy party food with cheese' },
+      { u: 1, word: 'popcorn', emoji: '🍿', clue: 'White crunchy snack in a striped cup' },
+      { u: 1, word: 'pasta', emoji: '🍝', clue: 'Long yummy noodles with tomato sauce' },
+      { u: 1, word: 'party', emoji: '🥳', clue: 'A fun birthday celebration' },
+      // Unit 2
+      { u: 2, word: 'kitten', emoji: '🐱', clue: 'A cute baby cat' },
+      { u: 2, word: 'kite', emoji: '🪁', clue: 'A colourful toy flying in the wind' },
+      { u: 2, word: 'bike', emoji: '🚲', clue: 'It has two wheels and pedals' },
+      { u: 2, word: 'yard', emoji: '🏡', clue: 'The green space outside a house' },
+      // Unit 3
+      { u: 3, word: 'sail', emoji: '⛵', clue: 'A white cloth on a boat at sea' },
+      { u: 3, word: 'sandcastle', emoji: '🏰', clue: 'A castle built with sand on the beach' },
+      { u: 3, word: 'seaside', emoji: '🏖️', clue: 'A sunny place by the sea' },
+      // Unit 4
+      { u: 4, word: 'rainbow', emoji: '🌈', clue: 'Seven bright colours in the sky' },
+      { u: 4, word: 'river', emoji: '🏞️', clue: 'Long blue water flowing through the village' },
+      { u: 4, word: 'road', emoji: '🛣️', clue: 'Cars and vans drive on this' },
+      // Unit 5
+      { u: 5, word: 'square', emoji: '🟥', clue: 'A shape with four equal sides' },
+      { u: 5, word: 'quiz', emoji: '📝', clue: 'A short fun test in class' },
+      { u: 5, word: 'question', emoji: '❓', clue: 'You raise your hand to answer this' },
+      // Unit 6
+      { u: 6, word: 'ox', emoji: '🐂', clue: 'A big brown farm animal with horns' },
+      { u: 6, word: 'fox', emoji: '🦊', clue: 'An orange animal with a bushy tail' },
+      { u: 6, word: 'box', emoji: '📦', clue: 'A wooden container on the farm' },
+      { u: 6, word: 'farm', emoji: '🚜', clue: 'Where oxen, pigs and chickens live' },
+      // Unit 7
+      { u: 7, word: 'juice', emoji: '🧃', clue: 'Sweet orange drink in a glass' },
+      { u: 7, word: 'jam', emoji: '🍓', clue: 'Sweet strawberry spread in a jar' },
+      { u: 7, word: 'jelly', emoji: '🍮', clue: 'Wobbly sweet dessert on a plate' },
+      { u: 7, word: 'kitchen', emoji: '🍳', clue: 'The room where we cook food' },
+      // Unit 8
+      { u: 8, word: 'village', emoji: '🏡', clue: 'A peaceful small town with cottages' },
+      { u: 8, word: 'van', emoji: '🚐', clue: 'A small bus on the village road' },
+      { u: 8, word: 'volleyball', emoji: '🏐', clue: 'A sport played over a net' }
+    ];
+
+    const STORY_TOPICS = [
+      { title: '🏡 My Sunny Village (U4 & U8)', sample: 'We are in the village. I can see a rainbow in the sky blue sky. There is a yellow van near the river.', words: ['village', 'rainbow', 'river', 'van', 'volleyball', 'sky blue', 'yellow'] },
+      { title: '🚜 A Day on the Farm (U6)', sample: 'I am on the farm. There is a big brown ox under the tree. Next to the box, there is an orange fox.', words: ['farm', 'big brown ox', 'fox', 'box', 'tree', 'under', 'next to'] },
+      { title: '🥳 Birthday & Kitchen Treats (U1 & U7)', sample: 'We are at the birthday party. I like popcorn and pizza. Pass me the juice and jelly in the kitchen!', words: ['party', 'popcorn', 'pizza', 'pasta', 'juice', 'jam', 'jelly', 'kitchen'] },
+      { title: '🏫 Backyard & Classroom Fun (U2 & U5)', sample: 'She is flying a kite in the yard. In the classroom, he is colouring a red square and doing a quiz.', words: ['kitten', 'kite', 'bike', 'yard', 'classroom', 'red square', 'quiz', 'question'] }
+    ];
+
+    function renderSpellingUnitPills() {
+      document.getElementById('spelling-unit-pills').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8].map(u => `
+        <button onclick="selectSpellUnit(${u})" class="px-3 py-1.5 rounded-xl font-display font-bold text-xs cursor-pointer ${appState.spellUnit === u ? 'bg-strawberry text-white' : 'bg-white border border-peach text-cocoa'}">
+          Unit ${u}
+        </button>
+      `).join('');
+    }
+
+    function selectSpellUnit(u) {
+      appState.spellUnit = u;
+      appState.spellIdx = 0;
+      playSfx('pop');
+      renderSpellingUnitPills();
+      loadSpellingWord();
+    }
+
+    function getUnitWords() {
+      return SPELLING_BANK.filter(w => w.u === appState.spellUnit);
+    }
+
+    function loadSpellingWord() {
+      const list = getUnitWords();
+      const item = list[appState.spellIdx % list.length];
+      appState.spellSlots = Array(item.word.length).fill('');
+      appState.spellPool = item.word.split('').map((ch, idx) => ({ ch, idx, used: false })).sort(() => Math.random() - 0.5);
+
+      document.getElementById('spell-counter').textContent = `Unit ${item.u} • Word ${(appState.spellIdx % list.length) + 1} / ${list.length}`;
+      document.getElementById('spell-emoji').textContent = item.emoji;
+      document.getElementById('spell-clue').textContent = item.clue;
+      document.getElementById('spell-hint-box').classList.add('hidden');
+      document.getElementById('spell-feedback').classList.add('hidden');
+      renderSpellBoard();
+    }
+
+    function renderSpellBoard() {
+      document.getElementById('spell-letter-slots').innerHTML = appState.spellSlots.map((ch, i) => `
+        <button onclick="removeSpellSlot(${i})" class="w-10 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white border-3 border-strawberry font-display font-bold text-xl uppercase text-cocoa shadow-kawaii-sm cursor-pointer">
+          ${ch || '_'}
+        </button>
+      `).join('');
+
+      document.getElementById('spell-letter-pool').innerHTML = appState.spellPool.map(tile => `
+        <button onclick="pickSpellTile(${tile.idx})" ${tile.used ? 'disabled' : ''} class="w-10 h-11 sm:w-12 sm:h-12 rounded-2xl font-display font-bold text-xl uppercase cursor-pointer ${tile.used ? 'bg-gray-200 text-gray-400 opacity-40' : 'bg-mint hover:bg-mint/80 text-cocoa border-2 border-cocoa/15 shadow-kawaii-sm'}">
+          ${tile.ch}
+        </button>
+      `).join('');
+    }
+
+    function pickSpellTile(tileIdx) {
+      const empty = appState.spellSlots.findIndex(c => c === '');
+      if (empty === -1) return;
+      const tile = appState.spellPool.find(t => t.idx === tileIdx);
+      if (!tile || tile.used) return;
+      playSfx('pop');
+      tile.used = true;
+      appState.spellSlots[empty] = tile.ch;
+      renderSpellBoard();
+    }
+
+    function removeSpellSlot(slotIdx) {
+      const ch = appState.spellSlots[slotIdx];
+      if (!ch) return;
+      const tile = appState.spellPool.find(t => t.used && t.ch === ch);
+      if (tile) tile.used = false;
+      appState.spellSlots[slotIdx] = '';
+      renderSpellBoard();
+    }
+
+    function clearSpellAttempt() {
+      appState.spellSlots = appState.spellSlots.map(() => '');
+      appState.spellPool.forEach(t => t.used = false);
+      renderSpellBoard();
+    }
+
+    function showSpellHint() {
+      const item = getUnitWords()[appState.spellIdx % getUnitWords().length];
+      const box = document.getElementById('spell-hint-box');
+      box.classList.remove('hidden');
+      box.textContent = `💡 Starts with "${item.word[0].toUpperCase()}" and has ${item.word.length} letters!`;
+    }
+
+    function speakCurrentSpellWord(btnEl) {
+      const item = getUnitWords()[appState.spellIdx % getUnitWords().length];
+      AudioManager.play(item.word, btnEl);
+    }
+
+    function checkSpellingAnswer() {
+      const item = getUnitWords()[appState.spellIdx % getUnitWords().length];
+      const typed = appState.spellSlots.join('');
+      const fb = document.getElementById('spell-feedback');
+      fb.classList.remove('hidden');
+      if (typed === item.word) {
+        fb.className = 'text-center p-3 rounded-2xl font-bold text-sm bg-[#8CE99A]/50 text-cocoa';
+        fb.textContent = `🎉 Super! "${item.word.toUpperCase()}" is spelled right! +5 🥕`;
+        addCarrots(5);
+        playSfx('success');
+        AudioManager.play(`Great job! ${item.word}!`);
+      } else {
+        fb.className = 'text-center p-3 rounded-2xl font-bold text-sm bg-[#FFA8A8]/50 text-cocoa';
+        fb.textContent = `🐰 Almost! Check the letters or tap Hint!`;
+        playSfx('gentle');
+      }
+    }
+
+    function nextSpellingWord() {
+      appState.spellIdx++;
+      loadSpellingWord();
+    }
+
+    function switchWritingMode(mode) {
+      AudioManager.stopAll();
+      appState.writingMode = mode;
+      playSfx('pop');
+      document.getElementById('writing-spelling-panel').classList.toggle('hidden', mode !== 'spelling');
+      document.getElementById('writing-story-panel').classList.toggle('hidden', mode !== 'story');
+      document.getElementById('btn-write-spelling').className = mode === 'spelling'
+        ? 'px-4 py-2.5 rounded-2xl font-display font-bold text-sm bg-strawberry text-white shadow-kawaii-pink cursor-pointer'
+        : 'px-4 py-2.5 rounded-2xl font-display font-bold text-sm bg-white text-cocoa border-2 border-peach cursor-pointer';
+      document.getElementById('btn-write-story').className = mode === 'story'
+        ? 'px-4 py-2.5 rounded-2xl font-display font-bold text-sm bg-strawberry text-white shadow-kawaii-pink cursor-pointer'
+        : 'px-4 py-2.5 rounded-2xl font-display font-bold text-sm bg-white text-cocoa border-2 border-peach cursor-pointer';
+    }
+
+    function renderStoryStudio() {
+      document.getElementById('story-topic-pills').innerHTML = STORY_TOPICS.map((t, i) => `
+        <button onclick="selectStoryTopic(${i})" class="px-3.5 py-2 rounded-2xl font-display font-bold text-xs cursor-pointer ${appState.storyTopicIdx === i ? 'bg-strawberry text-white' : 'bg-white border border-peach text-cocoa'}">
+          ${t.title}
+        </button>
+      `).join('');
+
+      const topic = STORY_TOPICS[appState.storyTopicIdx];
+      document.getElementById('story-prompt-title').textContent = topic.title;
+      document.getElementById('story-sample-text').textContent = `"${topic.sample}"`;
+      document.getElementById('story-word-bank').innerHTML = topic.words.map(w => `
+        <button onclick="insertWordToStory('${w}')" class="px-3 py-1 rounded-xl bg-mint/70 hover:bg-mint font-display font-bold text-xs text-cocoa cursor-pointer">+ ${w}</button>
+      `).join('');
+    }
+
+    function selectStoryTopic(idx) {
+      appState.storyTopicIdx = idx;
+      playSfx('pop');
+      renderStoryStudio();
+    }
+
+    function insertWordToStory(w) {
+      const ta = document.getElementById('story-textarea');
+      ta.value = (ta.value + ' ' + w).trimStart();
+      ta.focus();
+      playSfx('pop');
+    }
+
+    function speakSampleStory(btnEl) {
+      AudioManager.play(STORY_TOPICS[appState.storyTopicIdx].sample, btnEl);
+    }
+
+    function evaluateAndReadStory(btnEl) {
+      const text = document.getElementById('story-textarea').value.trim();
+      const fb = document.getElementById('story-feedback');
+      fb.classList.remove('hidden');
+      if (text.length < 8) {
+        fb.innerHTML = `<p class="font-bold text-sm text-strawberryDark">🐰 Please write at least one full sentence first!</p>`;
+        return;
+      }
+      addCarrots(10);
+      playSfx('success');
+      AudioManager.play(text, btnEl);
+      fb.innerHTML = `
+        <div class="font-display font-bold text-base text-cocoa">🎉 Wonderful Story, ${appState.nickname}! (+10 🥕)</div>
+        <p class="text-xs sm:text-sm font-bold text-cocoa">Ms. Nhu is reading your story aloud in British English! Keep writing more sentences!</p>
+      `;
+    }
+
+    // ==========================================
+    // 8. DREAM BUNNY HOUSE BUILDER GAME (XÂY NHÀ & THIẾT KẾ NỘI THẤT)
+    // ==========================================
+    const HOUSE_BLUEPRINTS = [
+      {
+        id: 'walls',
+        cat: 'exterior',
+        emoji: '🧱',
+        name: 'Strawberry Brick Walls',
+        desc: 'Warm pastel brick walls for your 2-story bunny cottage.',
+        questions: [
+          { type: 'listen', prompt: 'Listen & choose the right food:', audio: 'We are at the birthday party. I like popcorn.', options: ['🍿 Popcorn', '🍝 Pasta', '🍕 Pizza'], ans: '🍿 Popcorn' },
+          { type: 'choice', prompt: 'Is there a fox under the tree? (Picture: 🐂🌳)', options: ["No, there isn't. There is a big brown ox.", 'Yes, there is a fox.'], ans: "No, there isn't. There is a big brown ox." }
+        ]
+      },
+      {
+        id: 'roof',
+        cat: 'exterior',
+        emoji: '🏠',
+        name: 'Caramel Terracotta Roof',
+        desc: 'Cozy roof with a cute smoking chimney.',
+        questions: [
+          { type: 'listen', prompt: 'Listen & pick the action:', audio: 'She is flying a kite in the yard.', options: ['👧🪁 Flying a kite', '👦🚲 Riding a bike', '👧🐱 Playing with a kitten'], ans: '👧🪁 Flying a kite' },
+          { type: 'spell', prompt: 'Complete the missing letters: k _ t _ (toy in the sky)', options: ['kite', 'bike', 'yard'], ans: 'kite' }
+        ]
+      },
+      {
+        id: 'windows',
+        cat: 'exterior',
+        emoji: '🪟',
+        name: 'Sky-Blue Sunbeam Windows',
+        desc: 'Bright sky-blue windows that let sunshine in.',
+        questions: [
+          { type: 'choice', prompt: 'What colour is the sunny sky?', options: ['It is sky blue.', 'It is brown.', 'It is red.'], ans: 'It is sky blue.' },
+          { type: 'listen', prompt: 'Listen & choose:', audio: 'Look at the sandcastle at the seaside.', options: ['🏰 Sandcastle', '⛵ Sail', '🌊 Sea'], ans: '🏰 Sandcastle' }
+        ]
+      },
+      {
+        id: 'door',
+        cat: 'exterior',
+        emoji: '🚪',
+        name: 'Carrot-Carved Front Door',
+        desc: 'A welcoming wooden front door with a bunny sign.',
+        questions: [
+          { type: 'choice', prompt: 'Is there a sea in the village? (Picture: 🏞️🏡)', options: ["No, there isn't. There is a river.", 'Yes, there is a sea.'], ans: "No, there isn't. There is a river." },
+          { type: 'spell', prompt: 'Spell the word for water in the countryside:', options: ['river', 'road', 'rainbow'], ans: 'river' }
+        ]
+      },
+      {
+        id: 'rainbow',
+        cat: 'exterior',
+        emoji: '🌈',
+        name: 'Rainbow & Sky-Blue Clouds',
+        desc: 'A bright 7-colour rainbow arcing over your cottage.',
+        questions: [
+          { type: 'listen', prompt: 'Listen & choose:', audio: 'I can see a rainbow in the sky blue sky.', options: ['🌈 Rainbow', '🚐 Yellow van', '📦 Wooden box'], ans: '🌈 Rainbow' },
+          { type: 'choice', prompt: 'Which phrase has a colour + size adjective?', options: ['a big brown ox', 'a ox brown big', 'ox a brown'], ans: 'a big brown ox' }
+        ]
+      },
+      {
+        id: 'fence',
+        cat: 'exterior',
+        emoji: '🌷',
+        name: 'White Picket Fence & Flowers',
+        desc: 'Cute garden fence with blooming pink & yellow flowers.',
+        questions: [
+          { type: 'choice', prompt: 'Is there a car near the road? (Picture: 🚐)', options: ["No, there isn't. There is a yellow van.", 'Yes, there is a red car.'], ans: "No, there isn't. There is a yellow van." },
+          { type: 'spell', prompt: 'Spell the small town in Unit 8:', options: ['village', 'volleyball', 'van'], ans: 'village' }
+        ]
+      },
+      {
+        id: 'sofa',
+        cat: 'interior',
+        emoji: '🛋️',
+        name: 'Fluffy Bunny Cloud Sofa',
+        desc: 'Downstairs living room sofa with bunny-ear pillows.',
+        questions: [
+          { type: 'listen', prompt: 'Listen & pick:', audio: 'He is colouring a red square in the classroom.', options: ['🟥 Red square', '📝 Doing a quiz', '🙋‍♀️ Answering a question'], ans: '🟥 Red square' },
+          { type: 'spell', prompt: 'Spell the shape with 4 equal sides:', options: ['square', 'quiz', 'question'], ans: 'square' }
+        ]
+      },
+      {
+        id: 'rug',
+        cat: 'interior',
+        emoji: '🧶',
+        name: 'Strawberry Heart Rug',
+        desc: 'Soft woven pastel rug in the middle of the living room.',
+        questions: [
+          { type: 'choice', prompt: 'Is there a cat next to the fox? (Picture: 🦊📦)', options: ["No, there isn't. There is a box.", 'Yes, there is a cat.'], ans: "No, there isn't. There is a box." },
+          { type: 'listen', prompt: 'Listen & choose:', audio: 'There is an orange fox next to the box.', options: ['🦊📦 Fox & Box', '🐂🌳 Ox & Tree', '🐱👧 Kitten & Girl'], ans: '🦊📦 Fox & Box' }
+        ]
+      },
+      {
+        id: 'kitchen',
+        cat: 'interior',
+        emoji: '🍳',
+        name: 'Sweet Berry Kitchen Counter',
+        desc: 'Equipped with orange juice, strawberry jam & jelly!',
+        questions: [
+          { type: 'listen', prompt: 'Listen & choose:', audio: 'Pass me the jam and jelly in the kitchen, please.', options: ['🍓🍮 Jam & Jelly', '🍕🍿 Pizza & Popcorn', '🏐🚲 Volleyball & Bike'], ans: '🍓🍮 Jam & Jelly' },
+          { type: 'spell', prompt: 'Spell the sweet orange drink:', options: ['juice', 'jam', 'jelly'], ans: 'juice' }
+        ]
+      },
+      {
+        id: 'bed',
+        cat: 'interior',
+        emoji: '🛏️',
+        name: 'Upstairs Starlight Bunny Bed',
+        desc: 'Cozy upstairs bedroom bed with lavender blanket.',
+        questions: [
+          { type: 'choice', prompt: 'Is she riding a bike? (Picture: 👧🐱)', options: ["No, she isn't. She is playing with a kitten.", 'Yes, she is riding a bike.'], ans: "No, she isn't. She is playing with a kitten." },
+          { type: 'spell', prompt: 'Spell the cute baby cat:', options: ['kitten', 'kite', 'kitchen'], ans: 'kitten' }
+        ]
+      },
+      {
+        id: 'desk',
+        cat: 'interior',
+        emoji: '🪑',
+        name: 'Upstairs Study Desk & Books',
+        desc: 'A tidy desk for doing English 2 quizzes & drawing.',
+        questions: [
+          { type: 'listen', prompt: 'Listen & choose:', audio: 'What can he draw? He can draw a volleyball.', options: ['🏐 Volleyball', '🚐 Van', '🏡 Village'], ans: '🏐 Volleyball' },
+          { type: 'spell', prompt: 'Spell the sport played over a net:', options: ['volleyball', 'village', 'van'], ans: 'volleyball' }
+        ]
+      },
+      {
+        id: 'pets',
+        cat: 'interior',
+        emoji: '🐰🐱',
+        name: 'Chibi Bunny & Kitten Friends',
+        desc: 'Your adorable chibi bunny & kitten living in your dream house!',
+        questions: [
+          { type: 'choice', prompt: 'Complete: "I can see a ___ ___ ox under the tree."', options: ['big brown', 'sky blue', 'red square'], ans: 'big brown' },
+          { type: 'listen', prompt: 'Final Check! Listen & choose:', audio: 'We are in the village. Welcome to our dream house!', options: ['🏡 Dream Village House', '🏖️ Seaside Beach', '🏫 School Classroom'], ans: '🏡 Dream Village House' }
+        ]
+      }
+    ];
+
+    let activeBuilderItem = null;
+    let activeBuilderStep = 0;
+
+    function filterHouseCatalog(cat) {
+      appState.houseFilter = cat;
+      playSfx('pop');
+      ['all', 'exterior', 'interior'].forEach(c => {
+        const btn = document.getElementById(`hcat-${c}`);
+        btn.className = c === cat
+          ? 'px-2.5 py-1 rounded-xl bg-strawberry text-white font-display font-bold text-xs cursor-pointer'
+          : 'px-2.5 py-1 rounded-xl bg-white border border-peach font-display font-bold text-xs text-cocoa cursor-pointer';
+      });
+      renderDreamHouseGame();
+    }
+
+    function renderDreamHouseGame() {
+      const unlocked = appState.unlockedHouseItems;
+      const total = HOUSE_BLUEPRINTS.length;
+      const count = unlocked.length;
+      const pct = Math.round((count / total) * 100);
+
+      document.getElementById('house-progress-text').textContent = `${count} / ${total}`;
+      document.getElementById('house-percent-label').textContent = `${pct}%`;
+      document.getElementById('house-progress-bar').style.width = `${pct}%`;
+
+      // Update Architect Rank Badge in Header
+      const rankEl = document.getElementById('architect-rank-badge');
+      if (count >= 12) rankEl.textContent = '👑 Master Bunny Architect';
+      else if (count >= 6) rankEl.textContent = '🎨 Interior Designer';
+      else rankEl.textContent = '🌱 Junior Builder';
+
+      // Render Blueprint Catalog List
+      const items = HOUSE_BLUEPRINTS.filter(b => appState.houseFilter === 'all' || b.cat === appState.houseFilter);
+      document.getElementById('house-catalog-list').innerHTML = items.map(item => {
+        const isUnlocked = unlocked.includes(item.id);
+        return `
+          <div class="p-3 rounded-2xl border-2 transition flex items-center justify-between gap-2.5 ${isUnlocked ? 'bg-mint/35 border-mint' : 'bg-white border-peach hover:border-strawberry'}">
+            <div class="flex items-center gap-2.5">
+              <div class="w-11 h-11 rounded-2xl ${isUnlocked ? 'bg-white' : 'bg-buttercream'} border border-peach flex items-center justify-center text-2xl shrink-0">
+                ${item.emoji}
+              </div>
+              <div>
+                <div class="font-display font-bold text-sm text-cocoa flex items-center gap-1.5">
+                  <span>${item.name}</span>
+                  ${isUnlocked ? '<span class="text-xs text-emerald-700">✅ Built!</span>' : ''}
+                </div>
+                <p class="text-xs font-bold text-cocoaLight">${item.desc}</p>
+              </div>
+            </div>
+            ${isUnlocked
+              ? `<button onclick="AudioManager.play('${item.name}. ${item.desc}', this)" class="px-3 py-1.5 rounded-xl bg-white border border-mint font-display font-bold text-xs text-cocoa shrink-0 cursor-pointer">🔊 Hear</button>`
+              : `<button onclick="openBuilderChallenge('${item.id}')" class="px-3.5 py-2 rounded-xl bg-strawberry hover:bg-strawberryDark text-white font-display font-bold text-xs shadow-kawaii-pink btn-press shrink-0 cursor-pointer">🔒 Unlock</button>`
+            }
+          </div>
+        `;
+      }).join('');
+
+      // Render Live 2-Story Cutaway SVG House
+      const has = id => unlocked.includes(id);
+      document.getElementById('dream-house-canvas').innerHTML = `
+        <svg viewBox="0 0 640 390" class="w-full h-auto block">
+          <!-- Ground & Garden Lawn -->
+          <rect x="0" y="315" width="640" height="75" fill="#A8E6CF"/>
+          <path d="M0 315 Q160 302 320 315 T640 315" fill="none" stroke="#73C6A6" stroke-width="4"/>
+
+          <!-- 5. Rainbow & Sky-Blue Clouds -->
+          ${has('rainbow') ? `
+            <g class="animate-build">
+              <path d="M 410 190 A 135 120 0 0 1 635 190" fill="none" stroke="#FF8FB1" stroke-width="9"/>
+              <path d="M 419 190 A 126 111 0 0 1 626 190" fill="none" stroke="#FFC49B" stroke-width="9"/>
+              <path d="M 428 190 A 117 102 0 0 1 617 190" fill="none" stroke="#FFE66D" stroke-width="9"/>
+              <path d="M 437 190 A 108 93 0 0 1 608 190" fill="none" stroke="#A8E6CF" stroke-width="9"/>
+              <path d="M 446 190 A 99 84 0 0 1 599 190" fill="none" stroke="#8CE0FF" stroke-width="9"/>
+              <circle cx="95" cy="58" r="24" fill="#FFE66D"/>
+            </g>
+          ` : ''}
+
+          <!-- House Blueprint Silhouette vs Built 2-Story Cottage -->
+          ${has('walls') ? `
+            <g class="animate-build">
+              <!-- Main 2-Story Cutaway Cottage Body -->
+              <rect x="135" y="125" width="330" height="195" rx="14" fill="#FFFDF2" stroke="#5A3E36" stroke-width="4"/>
+              <!-- Upstairs Floor Divider -->
+              <line x1="135" y1="222" x2="465" y2="222" stroke="#5A3E36" stroke-width="4"/>
+              <!-- Room Labels -->
+              <text x="150" y="143" font-family="Fredoka" font-size="11" fill="#856258">Upstairs Bedroom</text>
+              <text x="150" y="240" font-family="Fredoka" font-size="11" fill="#856258">Living Room & Kitchen</text>
+            </g>
+          ` : `
+            <rect x="135" y="125" width="330" height="195" rx="14" fill="rgba(255,255,255,0.45)" stroke="#FF8FB1" stroke-width="3" stroke-dasharray="10 7"/>
+            <text x="300" y="218" text-anchor="middle" font-family="Fredoka" font-size="16" fill="#5A3E36">🧱 Empty Cottage Plot</text>
+            <text x="300" y="238" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="12" fill="#856258">Unlock "Strawberry Brick Walls" first!</text>
+          `}
+
+          <!-- 2. Caramel Terracotta Roof -->
+          ${has('roof') ? `
+            <g class="animate-build">
+              <rect x="380" y="55" width="26" height="48" rx="4" fill="#E68A5C" stroke="#5A3E36" stroke-width="3"/>
+              <polygon points="112,128 300,36 488,128" fill="#FF9E5E" stroke="#5A3E36" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="300" cy="88" r="18" fill="#FFF7D6" stroke="#5A3E36" stroke-width="3"/>
+              <text x="300" y="94" text-anchor="middle" font-size="16">🐰</text>
+            </g>
+          ` : ''}
+
+          <!-- 3. Sky-Blue Windows -->
+          ${has('windows') ? `
+            <g class="animate-build">
+              <rect x="280" y="148" width="40" height="42" rx="8" fill="#8CE0FF" stroke="#5A3E36" stroke-width="3"/>
+              <line x1="300" y1="148" x2="300" y2="190" stroke="#FFFFFF" stroke-width="2.5"/>
+              <line x1="280" y1="169" x2="320" y2="169" stroke="#FFFFFF" stroke-width="2.5"/>
+            </g>
+          ` : ''}
+
+          <!-- 4. Carrot Front Door -->
+          ${has('door') ? `
+            <g class="animate-build">
+              <rect x="405" y="252" width="42" height="68" rx="10" fill="#FFC49B" stroke="#5A3E36" stroke-width="3"/>
+              <circle cx="438" cy="288" r="3.5" fill="#5A3E36"/>
+              <text x="426" y="276" text-anchor="middle" font-size="14">🥕</text>
+            </g>
+          ` : ''}
+
+          <!-- 10. Upstairs Starlight Bunny Bed -->
+          ${has('bed') ? `
+            <g class="animate-build">
+              <rect x="152" y="182" width="92" height="36" rx="8" fill="#C8B6FF" stroke="#5A3E36" stroke-width="3"/>
+              <rect x="158" y="172" width="24" height="14" rx="5" fill="#FFFFFF" stroke="#5A3E36" stroke-width="2.5"/>
+              <text x="208" y="205" text-anchor="middle" font-size="14">⭐🌙</text>
+            </g>
+          ` : ''}
+
+          <!-- 11. Upstairs Study Desk & Books -->
+          ${has('desk') ? `
+            <g class="animate-build">
+              <rect x="345" y="186" width="96" height="10" rx="4" fill="#FFC49B" stroke="#5A3E36" stroke-width="2.5"/>
+              <rect x="355" y="196" width="8" height="24" fill="#5A3E36"/>
+              <rect x="425" y="196" width="8" height="24" fill="#5A3E36"/>
+              <text x="392" y="182" text-anchor="middle" font-size="18">📚🏮</text>
+            </g>
+          ` : ''}
+
+          <!-- 8. Strawberry Heart Rug -->
+          ${has('rug') ? `
+            <ellipse cx="240" cy="312" rx="68" ry="8" fill="#FF8FB1" stroke="#E6678E" stroke-width="2" class="animate-build"/>
+          ` : ''}
+
+          <!-- 7. Fluffy Bunny Cloud Sofa -->
+          ${has('sofa') ? `
+            <g class="animate-build">
+              <rect x="155" y="274" width="98" height="34" rx="12" fill="#FFB5C8" stroke="#5A3E36" stroke-width="3"/>
+              <circle cx="176" cy="272" r="10" fill="#FFFFFF" stroke="#5A3E36" stroke-width="2.5"/>
+              <circle cx="232" cy="272" r="10" fill="#FFFFFF" stroke="#5A3E36" stroke-width="2.5"/>
+            </g>
+          ` : ''}
+
+          <!-- 9. Sweet Berry Kitchen Counter -->
+          ${has('kitchen') ? `
+            <g class="animate-build">
+              <rect x="275" y="276" width="110" height="40" rx="8" fill="#A8E6CF" stroke="#5A3E36" stroke-width="3"/>
+              <text x="330" y="272" text-anchor="middle" font-size="18">🧃🍓🍮</text>
+            </g>
+          ` : ''}
+
+          <!-- 6. White Picket Fence & Flowers -->
+          ${has('fence') ? `
+            <g class="animate-build">
+              <rect x="25" y="294" width="12" height="32" rx="3" fill="#FFFFFF" stroke="#5A3E36" stroke-width="2.5"/>
+              <rect x="45" y="294" width="12" height="32" rx="3" fill="#FFFFFF" stroke="#5A3E36" stroke-width="2.5"/>
+              <rect x="65" y="294" width="12" height="32" rx="3" fill="#FFFFFF" stroke="#5A3E36" stroke-width="2.5"/>
+              <rect x="495" y="294" width="12" height="32" rx="3" fill="#FFFFFF" stroke="#5A3E36" stroke-width="2.5"/>
+              <rect x="515" y="294" width="12" height="32" rx="3" fill="#FFFFFF" stroke="#5A3E36" stroke-width="2.5"/>
+              <text x="52" y="344" text-anchor="middle" font-size="20">🌷🌼🌷</text>
+              <text x="545" y="344" text-anchor="middle" font-size="20">🌸🌻🌸</text>
+            </g>
+          ` : ''}
+
+          <!-- 12. Chibi Bunny & Kitten Friends -->
+          ${has('pets') ? `
+            <g class="animate-build">
+              <text x="204" y="296" text-anchor="middle" font-size="24">🐰🐱</text>
+              <text x="515" y="285" text-anchor="middle" font-size="30">🐰🥕</text>
+            </g>
+          ` : ''}
+        </svg>
+      `;
+    }
+
+    function openBuilderChallenge(blueprintId) {
+      AudioManager.stopAll();
+      activeBuilderItem = HOUSE_BLUEPRINTS.find(b => b.id === blueprintId);
+      activeBuilderStep = 0;
+      playSfx('pop');
+      document.getElementById('bm-item-emoji').textContent = activeBuilderItem.emoji;
+      document.getElementById('bm-item-title').textContent = activeBuilderItem.name;
+      document.getElementById('builder-modal').classList.remove('hidden');
+      renderBuilderStep();
+    }
+
+    function closeBuilderModal() {
+      AudioManager.stopAll();
+      document.getElementById('builder-modal').classList.add('hidden');
+    }
+
+    function renderBuilderStep() {
+      const qObj = activeBuilderItem.questions[activeBuilderStep];
+      document.getElementById('bm-step-label').textContent = `Challenge ${activeBuilderStep + 1} of ${activeBuilderItem.questions.length}`;
+      document.getElementById('bm-step-dots').innerHTML = activeBuilderItem.questions.map((_, i) => `
+        <span class="w-3.5 h-3.5 rounded-full ${i <= activeBuilderStep ? 'bg-strawberry' : 'bg-peach'}"></span>
+      `).join('');
+      document.getElementById('bm-feedback').classList.add('hidden');
+
+      const card = document.getElementById('bm-question-card');
+      card.innerHTML = `
+        <p class="font-display font-bold text-base sm:text-lg text-cocoa">${qObj.prompt}</p>
+        ${qObj.audio ? `
+          <button onclick="AudioManager.play('${qObj.audio.replace(/'/g, "\\'")}', this)" class="px-5 py-2.5 rounded-2xl bg-mint hover:bg-mint/80 font-display font-bold text-sm text-cocoa inline-flex items-center gap-2 shadow-kawaii-sm cursor-pointer">
+            <span>🔊</span><span>Listen (Aoede UK)</span>
+          </button>
+        ` : ''}
+        <div class="grid grid-cols-1 gap-2.5 pt-2">
+          ${qObj.options.map(opt => `
+            <button onclick="submitBuilderAnswer('${opt.replace(/'/g, "\\'")}')" class="w-full p-3.5 rounded-2xl bg-buttercream hover:bg-peach/60 border-2 border-peach font-display font-bold text-sm sm:text-base text-cocoa cursor-pointer transition">
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      if (qObj.audio) {
+        AudioManager.play(qObj.audio);
+      }
+    }
+
+    function submitBuilderAnswer(chosen) {
+      const qObj = activeBuilderItem.questions[activeBuilderStep];
+      const fb = document.getElementById('bm-feedback');
+      fb.classList.remove('hidden');
+
+      if (chosen === qObj.ans) {
+        playSfx('success');
+        if (activeBuilderStep + 1 < activeBuilderItem.questions.length) {
+          fb.className = 'p-3.5 rounded-2xl text-center font-display font-bold text-sm bg-mint/60 text-cocoa';
+          fb.textContent = '🌟 Great job! One more question to unlock!';
+          setTimeout(() => {
+            activeBuilderStep++;
+            renderBuilderStep();
+          }, 800);
+        } else {
+          // Unlocked!
+          if (!appState.unlockedHouseItems.includes(activeBuilderItem.id)) {
+            appState.unlockedHouseItems.push(activeBuilderItem.id);
+          }
+          addCarrots(20);
+          fb.className = 'p-3.5 rounded-2xl text-center font-display font-bold text-sm bg-[#8CE99A]/60 text-cocoa';
+          fb.textContent = `🎉 Unlocked ${activeBuilderItem.name}! +20 🥕`;
+          document.getElementById('house-status-banner').textContent = `✨ Built: ${activeBuilderItem.name}!`;
+          AudioManager.play(`Hooray! You unlocked ${activeBuilderItem.name}!`);
+          setTimeout(() => {
+            closeBuilderModal();
+            renderDreamHouseGame();
+          }, 1200);
+        }
+      } else {
+        playSfx('gentle');
+        fb.className = 'p-3.5 rounded-2xl text-center font-display font-bold text-sm bg-[#FFA8A8]/55 text-cocoa';
+        fb.textContent = '🐰 Not quite! Listen or read carefully and try again!';
+      }
+    }
+
+    function tourMyDreamHouse(btnEl) {
+      const count = appState.unlockedHouseItems.length;
+      if (count === 0) {
+        AudioManager.play('Your cottage plot is ready! Click any locked material to start building!', btnEl);
+        return;
+      }
+      const names = appState.unlockedHouseItems
+        .map(id => HOUSE_BLUEPRINTS.find(b => b.id === id)?.name)
+        .filter(Boolean)
+        .slice(0, 5)
+        .join(', ');
+      AudioManager.play(`Wow ${appState.nickname}! Your dream bunny house has ${count} items unlocked, including ${names}!`, btnEl);
+    }
+
+    // ==========================================
+    // 9. INITIALIZE ALL MODULES
+    // ==========================================
+    function initAllModules() {
+      renderListeningUnitBar();
+      renderListeningUnitWorkspace();
+      prefetchActiveUnitAudio();
+      renderSpeakingStages();
+      renderSpellingUnitPills();
+      loadSpellingWord();
+      renderStoryStudio();
+      renderDreamHouseGame();
+    }
+  </script>
+</body>
+</html>
